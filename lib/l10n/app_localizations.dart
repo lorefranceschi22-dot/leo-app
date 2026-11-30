@@ -844,12 +844,6 @@ abstract class AppLocalizations {
   /// **'{ml} ml'**
   String ml(int ml);
 
-  /// No description provided for @feedingSides.
-  ///
-  /// In it, this message translates to:
-  /// **'SX {left} · DX {right}'**
-  String feedingSides(String left, String right);
-
   /// No description provided for @sleepFromTo.
   ///
   /// In it, this message translates to:
@@ -1017,6 +1011,66 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Chiudi'**
   String get close;
+
+  /// No description provided for @homeLastFeed.
+  ///
+  /// In it, this message translates to:
+  /// **'Ultima poppata'**
+  String get homeLastFeed;
+
+  /// No description provided for @homeLastSleep.
+  ///
+  /// In it, this message translates to:
+  /// **'Ultimo sonno'**
+  String get homeLastSleep;
+
+  /// No description provided for @homeLastMeasure.
+  ///
+  /// In it, this message translates to:
+  /// **'Ultima misura'**
+  String get homeLastMeasure;
+
+  /// No description provided for @homeNone.
+  ///
+  /// In it, this message translates to:
+  /// **'Ancora niente'**
+  String get homeNone;
+
+  /// No description provided for @homeAgo.
+  ///
+  /// In it, this message translates to:
+  /// **'{time} · {elapsed} fa'**
+  String homeAgo(String time, String elapsed);
+
+  /// No description provided for @homeSleepEnded.
+  ///
+  /// In it, this message translates to:
+  /// **'finito alle {time} · {elapsed} fa'**
+  String homeSleepEnded(String time, String elapsed);
+
+  /// No description provided for @homeToday.
+  ///
+  /// In it, this message translates to:
+  /// **'Oggi'**
+  String get homeToday;
+
+  /// No description provided for @homeOpenDiario.
+  ///
+  /// In it, this message translates to:
+  /// **'Apri il diario'**
+  String get homeOpenDiario;
+
+  /// No description provided for @durationJustNow.
+  ///
+  /// In it, this message translates to:
+  /// **'meno di 1 min'**
+  String get durationJustNow;
+
+  /// No description provided for @noteLabel.
+  ///
+  /// In it, this message translates to:
+  /// **'Nota: {text}'**
+  String noteLabel(String text);
 }
 
 class _AppLocalizationsDelegate

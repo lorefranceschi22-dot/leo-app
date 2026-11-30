@@ -109,12 +109,24 @@ class DiaryText {
     switch (e.type) {
       case EventType.breastfeeding:
         final f = FeedingDetails.fromJson(d);
-        parts.add(
-          l.feedingSides(
-            duration(Duration(seconds: f.secondsFor(Side.left, now))),
-            duration(Duration(seconds: f.secondsFor(Side.right, now))),
-          ),
-        );
+        // Solo i lati usati per almeno un minuto: "SX 12 min", non
+        // "SX 12 min · DX 0 min". Se nessuno arriva al minuto, il maggiore.
+        final left = f.secondsFor(Side.left, now);
+        final right = f.secondsFor(Side.right, now);
+        String side(String name, int s) =>
+            '$name ${duration(Duration(seconds: s))}';
+        final sides = [
+          if (left >= 60) side(l.sideLeftShort, left),
+          if (right >= 60) side(l.sideRightShort, right),
+        ];
+        if (sides.isEmpty) {
+          sides.add(
+            right > left
+                ? side(l.sideRightShort, right)
+                : side(l.sideLeftShort, left),
+          );
+        }
+        parts.add(sides.join(' · '));
         if (e.endAt == null) parts.add(l.ongoing);
       case EventType.bottle:
         final b = BottleDetails.fromJson(d);
@@ -140,7 +152,10 @@ class DiaryText {
       case EventType.note:
         break;
     }
-    if (e.note != null) parts.add(e.note!);
+    // Per le note libere il testo è il contenuto; altrove è un'aggiunta.
+    if (e.note != null) {
+      parts.add(e.type == EventType.note ? e.note! : l.noteLabel(e.note!));
+    }
     return parts.isEmpty ? '' : parts.join(' · ');
   }
 
@@ -149,6 +164,6 @@ class DiaryText {
     if (m.lengthMm != null) '${_num1.format(m.lengthMm! / 10)} cm',
     if (m.headCircumferenceMm != null)
       '${_num1.format(m.headCircumferenceMm! / 10)} cm (cranio)',
-    if (m.note != null) m.note!,
+    if (m.note != null) l.noteLabel(m.note!),
   ].join(' · ');
 }

@@ -12,8 +12,8 @@ import 'diary_format.dart';
 import 'ongoing_card.dart';
 import 'sheets/feeding_sheet.dart';
 import 'sheets/measurement_sheet.dart';
+import 'quick_entry.dart';
 import 'sheets/quick_sheets.dart';
-import 'sheets/sheet_common.dart';
 import 'sheets/sleep_sheet.dart';
 
 /// Diario (PDF, sezione 7): giorno, riepilogo, eventi in corso, timeline
@@ -79,35 +79,8 @@ class _DiarioScreenState extends State<DiarioScreen> {
     return DateFormat('EEE d MMMM', 'it').format(_day);
   }
 
-  /// Apre un pannello e, dopo il salvataggio, mostra "Annulla".
-  Future<void> _open(Widget sheet) async {
-    final l = AppLocalizations.of(context);
-    final repo = AppScope.of(context);
-    final r = await showEntrySheet(context, child: sheet);
-    final messenger = _messenger.currentState;
-    if (r == null || messenger == null) return;
-    messenger
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(
-            r.deleted ? l.deletedWhat(r.label) : l.savedWhat(r.label),
-          ),
-          action: SnackBarAction(
-            label: l.undo,
-            onPressed: () {
-              if (r.measurement) {
-                r.deleted
-                    ? repo.restoreMeasurement(r.id)
-                    : repo.deleteMeasurement(r.id);
-              } else {
-                r.deleted ? repo.restoreEvent(r.id) : repo.deleteEvent(r.id);
-              }
-            },
-          ),
-        ),
-      );
-  }
+  Future<void> _open(Widget sheet) =>
+      openSheetWithUndo(context, _messenger, sheet);
 
   @override
   Widget build(BuildContext context) {
@@ -165,9 +138,16 @@ class _DiarioScreenState extends State<DiarioScreen> {
                 body: _timeline(context, child, ongoing),
                 // Nella barra in basso: i messaggi "Annulla" compaiono sopra
                 // e non coprono i pulsanti rapidi.
-                bottomNavigationBar: _QuickActions(
-                  onTap: (kind) =>
-                      _open(_sheetFor(kind, child.id, ongoing, lastSide)),
+                bottomNavigationBar: QuickActions(
+                  onTap: (kind) => _open(
+                    quickSheetFor(
+                      kind,
+                      childId: child.id,
+                      day: _day,
+                      ongoing: ongoing,
+                      lastSide: lastSide,
+                    ),
+                  ),
                 ),
               ),
             );
@@ -175,32 +155,6 @@ class _DiarioScreenState extends State<DiarioScreen> {
         );
       },
     );
-  }
-
-  Widget _sheetFor(
-    _Quick kind,
-    String childId,
-    List<DiaryEvent> ongoing,
-    Side? lastSide,
-  ) {
-    bool running(EventType t) => ongoing.any((e) => e.type == t);
-    return switch (kind) {
-      _Quick.feeding => FeedingSheet(
-        childId: childId,
-        day: _day,
-        lastSide: lastSide,
-        running: running(EventType.breastfeeding),
-      ),
-      _Quick.bottle => BottleSheet(childId: childId, day: _day),
-      _Quick.sleep => SleepSheet(
-        childId: childId,
-        day: _day,
-        running: running(EventType.sleep),
-      ),
-      _Quick.diaper => DiaperSheet(childId: childId, day: _day),
-      _Quick.measure => MeasurementSheet(childId: childId, day: _day),
-      _Quick.other => OtherSheet(childId: childId, day: _day),
-    };
   }
 
   Widget _editSheet(DiaryEvent e) => switch (e.type) {
@@ -276,7 +230,7 @@ class _DiarioScreenState extends State<DiarioScreen> {
           return ListView(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
             children: [
-              _SummaryRow(summary: summary, text: text),
+              SummaryChips(summary: summary),
               const SizedBox(height: 12),
               for (final o in showOngoing) ...[
                 OngoingCard(key: ValueKey(o.id), event: o),
@@ -306,47 +260,6 @@ class _DiarioScreenState extends State<DiarioScreen> {
           );
         },
       ),
-    );
-  }
-}
-
-class _SummaryRow extends StatelessWidget {
-  const _SummaryRow({required this.summary, required this.text});
-  final DaySummary summary;
-  final DiaryText text;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = text.l;
-    final chips = [
-      (
-        EntryStyle.of(EventType.breastfeeding),
-        '${l.summaryFeeds(summary.feeds)}'
-            '${summary.feeds > 0 ? ' · ${text.duration(summary.feedingTime)}' : ''}',
-      ),
-      if (summary.bottles > 0)
-        (
-          EntryStyle.of(EventType.bottle),
-          l.summaryBottles(summary.bottles, summary.bottleMl),
-        ),
-      (
-        EntryStyle.of(EventType.sleep),
-        l.summarySleep(text.duration(summary.sleep)),
-      ),
-      (EntryStyle.of(EventType.diaper), l.summaryDiapers(summary.diapers)),
-    ];
-    return Wrap(
-      spacing: 8,
-      runSpacing: 8,
-      children: [
-        for (final (style, label) in chips)
-          Chip(
-            avatar: Icon(style.icon, size: 18, color: LeoColors.navy),
-            label: Text(label),
-            backgroundColor: style.color.withValues(alpha: 0.16),
-            side: BorderSide.none,
-          ),
-      ],
     );
   }
 }
@@ -384,71 +297,6 @@ class _EntryTile extends StatelessWidget {
       title: Text(title, style: theme.textTheme.titleSmall),
       subtitle: detail.isEmpty ? null : Text(detail),
       trailing: Text(time, style: theme.textTheme.titleSmall),
-    );
-  }
-}
-
-enum _Quick { feeding, bottle, sleep, diaper, measure, other }
-
-/// Sei pulsanti grandi in basso (PDF: registrazione rapida, uso a una mano).
-class _QuickActions extends StatelessWidget {
-  const _QuickActions({required this.onTap});
-  final ValueChanged<_Quick> onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    final items = [
-      (
-        _Quick.feeding,
-        EntryStyle.of(EventType.breastfeeding),
-        l.eventBreastfeeding,
-      ),
-      (_Quick.bottle, EntryStyle.of(EventType.bottle), l.eventBottle),
-      (_Quick.sleep, EntryStyle.of(EventType.sleep), l.eventSleep),
-      (_Quick.diaper, EntryStyle.of(EventType.diaper), l.eventDiaper),
-      (_Quick.measure, EntryStyle.measure, l.eventMeasure),
-      (_Quick.other, EntryStyle.of(EventType.other), l.eventOther),
-    ];
-    return Material(
-      color: Colors.white,
-      child: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(12, 10, 12, 6),
-          child: GridView.count(
-            crossAxisCount: 3,
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            mainAxisSpacing: 8,
-            crossAxisSpacing: 8,
-            childAspectRatio: 1.9,
-            children: [
-              for (final (kind, style, label) in items)
-                Material(
-                  color: style.color.withValues(alpha: 0.18),
-                  borderRadius: BorderRadius.circular(16),
-                  child: InkWell(
-                    borderRadius: BorderRadius.circular(16),
-                    onTap: () => onTap(kind),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(style.icon, color: LeoColors.navy),
-                        const SizedBox(height: 4),
-                        Text(
-                          label,
-                          style: Theme.of(context).textTheme.labelLarge,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-            ],
-          ),
-        ),
-      ),
     );
   }
 }

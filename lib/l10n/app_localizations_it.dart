@@ -453,11 +453,6 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String feedingSides(String left, String right) {
-    return 'SX $left · DX $right';
-  }
-
-  @override
   String sleepFromTo(String from, String to) {
     return '$from – $to';
   }
@@ -563,4 +558,40 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get close => 'Chiudi';
+
+  @override
+  String get homeLastFeed => 'Ultima poppata';
+
+  @override
+  String get homeLastSleep => 'Ultimo sonno';
+
+  @override
+  String get homeLastMeasure => 'Ultima misura';
+
+  @override
+  String get homeNone => 'Ancora niente';
+
+  @override
+  String homeAgo(String time, String elapsed) {
+    return '$time · $elapsed fa';
+  }
+
+  @override
+  String homeSleepEnded(String time, String elapsed) {
+    return 'finito alle $time · $elapsed fa';
+  }
+
+  @override
+  String get homeToday => 'Oggi';
+
+  @override
+  String get homeOpenDiario => 'Apri il diario';
+
+  @override
+  String get durationJustNow => 'meno di 1 min';
+
+  @override
+  String noteLabel(String text) {
+    return 'Nota: $text';
+  }
 }

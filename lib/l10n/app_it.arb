@@ -270,17 +270,6 @@
       }
     }
   },
-  "feedingSides": "SX {left} · DX {right}",
-  "@feedingSides": {
-    "placeholders": {
-      "left": {
-        "type": "String"
-      },
-      "right": {
-        "type": "String"
-      }
-    }
-  },
   "sleepFromTo": "{from} – {to}",
   "@sleepFromTo": {
     "placeholders": {
@@ -353,5 +342,42 @@
       }
     }
   },
-  "close": "Chiudi"
+  "close": "Chiudi",
+  "homeLastFeed": "Ultima poppata",
+  "homeLastSleep": "Ultimo sonno",
+  "homeLastMeasure": "Ultima misura",
+  "homeNone": "Ancora niente",
+  "homeAgo": "{time} · {elapsed} fa",
+  "@homeAgo": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "elapsed": {
+        "type": "String"
+      }
+    }
+  },
+  "homeSleepEnded": "finito alle {time} · {elapsed} fa",
+  "@homeSleepEnded": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "elapsed": {
+        "type": "String"
+      }
+    }
+  },
+  "homeToday": "Oggi",
+  "homeOpenDiario": "Apri il diario",
+  "durationJustNow": "meno di 1 min",
+  "noteLabel": "Nota: {text}",
+  "@noteLabel": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  }
 }

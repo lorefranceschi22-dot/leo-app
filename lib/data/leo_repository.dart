@@ -143,14 +143,26 @@ class LeoRepository {
 
   /// L'ultimo evento di un tipo (es. per suggerire il lato del seno).
   Stream<DiaryEvent?> watchLastOfType(String childId, EventType type) =>
+      watchLastOfTypes(childId, [type]);
+
+  /// L'ultimo evento tra più tipi (es. poppata o biberon).
+  Stream<DiaryEvent?> watchLastOfTypes(String childId, List<EventType> types) =>
       (db.select(db.diaryEvents)
             ..where(
               (e) =>
                   e.childId.equals(childId) &
                   e.deletedAt.isNull() &
-                  e.type.equalsValue(type),
+                  e.type.isInValues(types),
             )
             ..orderBy([(e) => OrderingTerm.desc(e.startAt)])
+            ..limit(1))
+          .watchSingleOrNull();
+
+  /// L'ultima misura registrata (qualsiasi tipo).
+  Stream<Measurement?> watchLastMeasurement(String childId) =>
+      (db.select(db.measurements)
+            ..where((m) => m.childId.equals(childId) & m.deletedAt.isNull())
+            ..orderBy([(m) => OrderingTerm.desc(m.measuredAt)])
             ..limit(1))
           .watchSingleOrNull();
 
