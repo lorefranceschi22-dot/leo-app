@@ -295,6 +295,32 @@ class LeoRepository {
         const MeasurementsCompanion(deletedAt: Value(null)),
       );
 
+  // ------------------------------------------------------- Report e backup
+
+  /// Eventi che toccano l'intervallo di giorni locali [from]-[to] compresi.
+  Future<List<DiaryEvent>> eventsBetween(
+    String childId,
+    DateTime from,
+    DateTime to,
+  ) {
+    final start = DateTime(from.year, from.month, from.day);
+    final end = DateTime(to.year, to.month, to.day + 1);
+    return (db.select(db.diaryEvents)
+          ..where(
+            (e) =>
+                e.childId.equals(childId) &
+                e.deletedAt.isNull() &
+                e.startAt.isSmallerThanValue(end) &
+                (e.startAt.isBiggerOrEqualValue(start) |
+                    e.endAt.isBiggerOrEqualValue(start)),
+          )
+          ..orderBy([(e) => OrderingTerm.asc(e.startAt)]))
+        .get();
+  }
+
+  Future<List<Measurement>> measurementsOf(String childId) =>
+      watchMeasurements(childId).first;
+
   // ---------------------------------------------------------------- Pulizia
 
   /// Elimina davvero ciò che è stato cancellato da più di [keepDeletedFor].

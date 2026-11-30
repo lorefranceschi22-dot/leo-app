@@ -41,6 +41,30 @@ class ProfiloScreen extends StatelessWidget {
               foregroundColor: LeoColors.navy,
             ),
           ),
+          const SizedBox(height: 28),
+          Text(l.profileTools, style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 8),
+          Card(
+            child: Column(
+              children: [
+                ListTile(
+                  leading: const Icon(Icons.picture_as_pdf_rounded),
+                  title: Text(l.exportTitle),
+                  subtitle: Text(l.exportSubtitle),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => context.push('/profilo/esporta'),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: const Icon(Icons.lock_rounded),
+                  title: Text(l.backupTitle),
+                  subtitle: Text(l.backupSubtitle),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => context.push('/profilo/backup'),
+                ),
+              ],
+            ),
+          ),
         ],
       ),
     );

@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 
 import 'features/crescita/crescita_screen.dart';
 import 'features/diario/diario_screen.dart';
+import 'features/export/backup_screen.dart';
+import 'features/export/export_screen.dart';
 import 'features/home/home_screen.dart';
 import 'features/onboarding/welcome_screen.dart';
 import 'features/profilo/child_form.dart';
@@ -58,6 +60,16 @@ GoRouter buildRouter(AppState state) => GoRouter(
                   path: 'nuovo',
                   parentNavigatorKey: _rootKey,
                   builder: (_, _) => const ChildFormScreen(),
+                ),
+                GoRoute(
+                  path: 'esporta',
+                  parentNavigatorKey: _rootKey,
+                  builder: (_, _) => const ExportScreen(),
+                ),
+                GoRoute(
+                  path: 'backup',
+                  parentNavigatorKey: _rootKey,
+                  builder: (_, _) => const BackupScreen(),
                 ),
                 GoRoute(
                   path: 'bambino/:id',

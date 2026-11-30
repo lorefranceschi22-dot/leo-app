@@ -397,7 +397,7 @@ abstract class AppLocalizations {
   /// No description provided for @ageNewborn.
   ///
   /// In it, this message translates to:
-  /// **'Nato oggi'**
+  /// **'Primo giorno di vita'**
   String get ageNewborn;
 
   /// No description provided for @ageCorrected.
@@ -411,12 +411,6 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Termine previsto: {date}'**
   String ageBeforeTerm(String date);
-
-  /// No description provided for @gestationShort.
-  ///
-  /// In it, this message translates to:
-  /// **'Nato a {weeks}+{days} settimane'**
-  String gestationShort(int weeks, int days);
 
   /// No description provided for @eventBreastfeeding.
   ///
@@ -1071,6 +1065,372 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Nota: {text}'**
   String noteLabel(String text);
+
+  /// No description provided for @reportTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Riepilogo per la visita pediatrica'**
+  String get reportTitle;
+
+  /// No description provided for @reportPeriod.
+  ///
+  /// In it, this message translates to:
+  /// **'Periodo: {from} – {to}'**
+  String reportPeriod(String from, String to);
+
+  /// No description provided for @reportBorn.
+  ///
+  /// In it, this message translates to:
+  /// **'Data di nascita: {date}'**
+  String reportBorn(String date);
+
+  /// No description provided for @reportGestation.
+  ///
+  /// In it, this message translates to:
+  /// **'Età gestazionale alla nascita: {weeks}+{days} settimane'**
+  String reportGestation(int weeks, int days);
+
+  /// No description provided for @reportSexFemale.
+  ///
+  /// In it, this message translates to:
+  /// **'Femmina'**
+  String get reportSexFemale;
+
+  /// No description provided for @reportSexMale.
+  ///
+  /// In it, this message translates to:
+  /// **'Maschio'**
+  String get reportSexMale;
+
+  /// No description provided for @reportSexUnset.
+  ///
+  /// In it, this message translates to:
+  /// **'Sesso non indicato'**
+  String get reportSexUnset;
+
+  /// No description provided for @reportQuestions.
+  ///
+  /// In it, this message translates to:
+  /// **'Domande per il pediatra'**
+  String get reportQuestions;
+
+  /// No description provided for @reportDays.
+  ///
+  /// In it, this message translates to:
+  /// **'Riepilogo giornaliero'**
+  String get reportDays;
+
+  /// No description provided for @reportColDay.
+  ///
+  /// In it, this message translates to:
+  /// **'Giorno'**
+  String get reportColDay;
+
+  /// No description provided for @reportColFeeds.
+  ///
+  /// In it, this message translates to:
+  /// **'Poppate (tempo)'**
+  String get reportColFeeds;
+
+  /// No description provided for @reportColBottles.
+  ///
+  /// In it, this message translates to:
+  /// **'Biberon (ml)'**
+  String get reportColBottles;
+
+  /// No description provided for @reportColSleep.
+  ///
+  /// In it, this message translates to:
+  /// **'Sonno'**
+  String get reportColSleep;
+
+  /// No description provided for @reportColDiapers.
+  ///
+  /// In it, this message translates to:
+  /// **'Pannolini'**
+  String get reportColDiapers;
+
+  /// No description provided for @reportMeasures.
+  ///
+  /// In it, this message translates to:
+  /// **'Misure del periodo'**
+  String get reportMeasures;
+
+  /// No description provided for @reportNoMeasures.
+  ///
+  /// In it, this message translates to:
+  /// **'Nessuna misura nel periodo.'**
+  String get reportNoMeasures;
+
+  /// No description provided for @reportColDate.
+  ///
+  /// In it, this message translates to:
+  /// **'Data'**
+  String get reportColDate;
+
+  /// No description provided for @reportColAge.
+  ///
+  /// In it, this message translates to:
+  /// **'Età'**
+  String get reportColAge;
+
+  /// No description provided for @reportColWeight.
+  ///
+  /// In it, this message translates to:
+  /// **'Peso (kg)'**
+  String get reportColWeight;
+
+  /// No description provided for @reportColLength.
+  ///
+  /// In it, this message translates to:
+  /// **'Lunghezza (cm)'**
+  String get reportColLength;
+
+  /// No description provided for @reportColHead.
+  ///
+  /// In it, this message translates to:
+  /// **'Cranio (cm)'**
+  String get reportColHead;
+
+  /// No description provided for @reportColPct.
+  ///
+  /// In it, this message translates to:
+  /// **'Pct OMS'**
+  String get reportColPct;
+
+  /// No description provided for @reportCharts.
+  ///
+  /// In it, this message translates to:
+  /// **'Curve di crescita OMS (tutte le misure fino al {date})'**
+  String reportCharts(String date);
+
+  /// No description provided for @reportNotes.
+  ///
+  /// In it, this message translates to:
+  /// **'Note, temperature, farmaci'**
+  String get reportNotes;
+
+  /// No description provided for @reportNoNotes.
+  ///
+  /// In it, this message translates to:
+  /// **'Nessuna nota nel periodo.'**
+  String get reportNoNotes;
+
+  /// No description provided for @reportFooter.
+  ///
+  /// In it, this message translates to:
+  /// **'Generato da LEO il {date}. Dati inseriti dal genitore: non è un referto. Percentili: {source}; per i nati pretermine calcolati sull\'età corretta.'**
+  String reportFooter(String date, String source);
+
+  /// No description provided for @reportPage.
+  ///
+  /// In it, this message translates to:
+  /// **'Pagina {page} di {pages}'**
+  String reportPage(int page, int pages);
+
+  /// No description provided for @exportTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Esporta per il pediatra'**
+  String get exportTitle;
+
+  /// No description provided for @exportSubtitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Un PDF con riepilogo, misure, curve e note da portare alla visita.'**
+  String get exportSubtitle;
+
+  /// No description provided for @exportLast7.
+  ///
+  /// In it, this message translates to:
+  /// **'Ultimi 7 giorni'**
+  String get exportLast7;
+
+  /// No description provided for @exportLast30.
+  ///
+  /// In it, this message translates to:
+  /// **'Ultimi 30 giorni'**
+  String get exportLast30;
+
+  /// No description provided for @exportCustom.
+  ///
+  /// In it, this message translates to:
+  /// **'Date a scelta'**
+  String get exportCustom;
+
+  /// No description provided for @exportFrom.
+  ///
+  /// In it, this message translates to:
+  /// **'Dal'**
+  String get exportFrom;
+
+  /// No description provided for @exportTo.
+  ///
+  /// In it, this message translates to:
+  /// **'Al'**
+  String get exportTo;
+
+  /// No description provided for @exportQuestionsHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Domande da fare (facoltative), una per riga'**
+  String get exportQuestionsHint;
+
+  /// No description provided for @exportCreate.
+  ///
+  /// In it, this message translates to:
+  /// **'Crea PDF'**
+  String get exportCreate;
+
+  /// No description provided for @exportDone.
+  ///
+  /// In it, this message translates to:
+  /// **'PDF creato: {name}'**
+  String exportDone(String name);
+
+  /// No description provided for @exportPrivacy.
+  ///
+  /// In it, this message translates to:
+  /// **'Il PDF contiene dati sanitari di tuo figlio: condividilo solo con chi lo cura.'**
+  String get exportPrivacy;
+
+  /// No description provided for @pctBelow1.
+  ///
+  /// In it, this message translates to:
+  /// **'<1°'**
+  String get pctBelow1;
+
+  /// No description provided for @pctAbove99.
+  ///
+  /// In it, this message translates to:
+  /// **'>99°'**
+  String get pctAbove99;
+
+  /// No description provided for @pctValue.
+  ///
+  /// In it, this message translates to:
+  /// **'{n}°'**
+  String pctValue(int n);
+
+  /// No description provided for @durationH.
+  ///
+  /// In it, this message translates to:
+  /// **'{h} h'**
+  String durationH(int h);
+
+  /// No description provided for @backupTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Backup e ripristino'**
+  String get backupTitle;
+
+  /// No description provided for @backupSubtitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Salva tutti i dati in un file protetto da password.'**
+  String get backupSubtitle;
+
+  /// No description provided for @backupExplain.
+  ///
+  /// In it, this message translates to:
+  /// **'I dati di LEO restano solo su questo dispositivo: se cancelli i dati del browser o cambi telefono, li perdi. Un backup è un file da conservare (per esempio su Drive o in una mail a te stesso) da cui puoi recuperarli.'**
+  String get backupExplain;
+
+  /// No description provided for @backupCreate.
+  ///
+  /// In it, this message translates to:
+  /// **'Crea backup'**
+  String get backupCreate;
+
+  /// No description provided for @backupRestore.
+  ///
+  /// In it, this message translates to:
+  /// **'Ripristina da file'**
+  String get backupRestore;
+
+  /// No description provided for @backupPassword.
+  ///
+  /// In it, this message translates to:
+  /// **'Password del backup'**
+  String get backupPassword;
+
+  /// No description provided for @backupPasswordRepeat.
+  ///
+  /// In it, this message translates to:
+  /// **'Ripeti la password'**
+  String get backupPasswordRepeat;
+
+  /// No description provided for @backupPasswordShort.
+  ///
+  /// In it, this message translates to:
+  /// **'Almeno 8 caratteri'**
+  String get backupPasswordShort;
+
+  /// No description provided for @backupPasswordMismatch.
+  ///
+  /// In it, this message translates to:
+  /// **'Le password non coincidono'**
+  String get backupPasswordMismatch;
+
+  /// No description provided for @backupPasswordWarning.
+  ///
+  /// In it, this message translates to:
+  /// **'Senza questa password il backup non si può aprire, da nessuno: nemmeno da LEO. Conservala in un posto sicuro.'**
+  String get backupPasswordWarning;
+
+  /// No description provided for @backupWorking.
+  ///
+  /// In it, this message translates to:
+  /// **'Un momento…'**
+  String get backupWorking;
+
+  /// No description provided for @backupSaved.
+  ///
+  /// In it, this message translates to:
+  /// **'Backup salvato: {name}'**
+  String backupSaved(String name);
+
+  /// No description provided for @backupRestored.
+  ///
+  /// In it, this message translates to:
+  /// **'Ripristino completato: {added} voci nuove, {updated} aggiornate.'**
+  String backupRestored(int added, int updated);
+
+  /// No description provided for @backupRestoreExplain.
+  ///
+  /// In it, this message translates to:
+  /// **'I dati del file si aggiungono a quelli presenti; una voce già presente viene sostituita solo se nel backup è più recente. Non viene cancellato nulla.'**
+  String get backupRestoreExplain;
+
+  /// No description provided for @backupErrorPassword.
+  ///
+  /// In it, this message translates to:
+  /// **'Password errata.'**
+  String get backupErrorPassword;
+
+  /// No description provided for @backupErrorFile.
+  ///
+  /// In it, this message translates to:
+  /// **'Questo file non è un backup di LEO.'**
+  String get backupErrorFile;
+
+  /// No description provided for @backupErrorVersion.
+  ///
+  /// In it, this message translates to:
+  /// **'Questo backup è stato creato da una versione più recente di LEO.'**
+  String get backupErrorVersion;
+
+  /// No description provided for @backupLastExport.
+  ///
+  /// In it, this message translates to:
+  /// **'Esporta'**
+  String get backupLastExport;
+
+  /// No description provided for @profileTools.
+  ///
+  /// In it, this message translates to:
+  /// **'Dati'**
+  String get profileTools;
 }
 
 class _AppLocalizationsDelegate

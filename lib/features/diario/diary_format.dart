@@ -54,7 +54,8 @@ class DiaryText {
   String duration(Duration d) {
     final h = d.inHours;
     final m = d.inMinutes % 60;
-    return h > 0 ? l.durationHm(h, m) : l.durationM(m);
+    if (h == 0) return l.durationM(m);
+    return m == 0 ? l.durationH(h) : l.durationHm(h, m);
   }
 
   /// Timer: 05:07 oppure 1:05:07.

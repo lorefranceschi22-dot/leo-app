@@ -82,7 +82,7 @@ void main() {
 
     expect(find.text('Ciao!'), findsOneWidget);
     expect(find.text('Sofia'), findsOneWidget);
-    expect(find.text('Nato oggi'), findsOneWidget);
+    expect(find.text('Primo giorno di vita'), findsOneWidget);
     await finish(tester);
   });
 

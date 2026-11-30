@@ -186,7 +186,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get ageNewborn => 'Nato oggi';
+  String get ageNewborn => 'Primo giorno di vita';
 
   @override
   String ageCorrected(String age) {
@@ -196,11 +196,6 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String ageBeforeTerm(String date) {
     return 'Termine previsto: $date';
-  }
-
-  @override
-  String gestationShort(int weeks, int days) {
-    return 'Nato a $weeks+$days settimane';
   }
 
   @override
@@ -594,4 +589,217 @@ class AppLocalizationsIt extends AppLocalizations {
   String noteLabel(String text) {
     return 'Nota: $text';
   }
+
+  @override
+  String get reportTitle => 'Riepilogo per la visita pediatrica';
+
+  @override
+  String reportPeriod(String from, String to) {
+    return 'Periodo: $from – $to';
+  }
+
+  @override
+  String reportBorn(String date) {
+    return 'Data di nascita: $date';
+  }
+
+  @override
+  String reportGestation(int weeks, int days) {
+    return 'Età gestazionale alla nascita: $weeks+$days settimane';
+  }
+
+  @override
+  String get reportSexFemale => 'Femmina';
+
+  @override
+  String get reportSexMale => 'Maschio';
+
+  @override
+  String get reportSexUnset => 'Sesso non indicato';
+
+  @override
+  String get reportQuestions => 'Domande per il pediatra';
+
+  @override
+  String get reportDays => 'Riepilogo giornaliero';
+
+  @override
+  String get reportColDay => 'Giorno';
+
+  @override
+  String get reportColFeeds => 'Poppate (tempo)';
+
+  @override
+  String get reportColBottles => 'Biberon (ml)';
+
+  @override
+  String get reportColSleep => 'Sonno';
+
+  @override
+  String get reportColDiapers => 'Pannolini';
+
+  @override
+  String get reportMeasures => 'Misure del periodo';
+
+  @override
+  String get reportNoMeasures => 'Nessuna misura nel periodo.';
+
+  @override
+  String get reportColDate => 'Data';
+
+  @override
+  String get reportColAge => 'Età';
+
+  @override
+  String get reportColWeight => 'Peso (kg)';
+
+  @override
+  String get reportColLength => 'Lunghezza (cm)';
+
+  @override
+  String get reportColHead => 'Cranio (cm)';
+
+  @override
+  String get reportColPct => 'Pct OMS';
+
+  @override
+  String reportCharts(String date) {
+    return 'Curve di crescita OMS (tutte le misure fino al $date)';
+  }
+
+  @override
+  String get reportNotes => 'Note, temperature, farmaci';
+
+  @override
+  String get reportNoNotes => 'Nessuna nota nel periodo.';
+
+  @override
+  String reportFooter(String date, String source) {
+    return 'Generato da LEO il $date. Dati inseriti dal genitore: non è un referto. Percentili: $source; per i nati pretermine calcolati sull\'età corretta.';
+  }
+
+  @override
+  String reportPage(int page, int pages) {
+    return 'Pagina $page di $pages';
+  }
+
+  @override
+  String get exportTitle => 'Esporta per il pediatra';
+
+  @override
+  String get exportSubtitle =>
+      'Un PDF con riepilogo, misure, curve e note da portare alla visita.';
+
+  @override
+  String get exportLast7 => 'Ultimi 7 giorni';
+
+  @override
+  String get exportLast30 => 'Ultimi 30 giorni';
+
+  @override
+  String get exportCustom => 'Date a scelta';
+
+  @override
+  String get exportFrom => 'Dal';
+
+  @override
+  String get exportTo => 'Al';
+
+  @override
+  String get exportQuestionsHint =>
+      'Domande da fare (facoltative), una per riga';
+
+  @override
+  String get exportCreate => 'Crea PDF';
+
+  @override
+  String exportDone(String name) {
+    return 'PDF creato: $name';
+  }
+
+  @override
+  String get exportPrivacy =>
+      'Il PDF contiene dati sanitari di tuo figlio: condividilo solo con chi lo cura.';
+
+  @override
+  String get pctBelow1 => '<1°';
+
+  @override
+  String get pctAbove99 => '>99°';
+
+  @override
+  String pctValue(int n) {
+    return '$n°';
+  }
+
+  @override
+  String durationH(int h) {
+    return '$h h';
+  }
+
+  @override
+  String get backupTitle => 'Backup e ripristino';
+
+  @override
+  String get backupSubtitle =>
+      'Salva tutti i dati in un file protetto da password.';
+
+  @override
+  String get backupExplain =>
+      'I dati di LEO restano solo su questo dispositivo: se cancelli i dati del browser o cambi telefono, li perdi. Un backup è un file da conservare (per esempio su Drive o in una mail a te stesso) da cui puoi recuperarli.';
+
+  @override
+  String get backupCreate => 'Crea backup';
+
+  @override
+  String get backupRestore => 'Ripristina da file';
+
+  @override
+  String get backupPassword => 'Password del backup';
+
+  @override
+  String get backupPasswordRepeat => 'Ripeti la password';
+
+  @override
+  String get backupPasswordShort => 'Almeno 8 caratteri';
+
+  @override
+  String get backupPasswordMismatch => 'Le password non coincidono';
+
+  @override
+  String get backupPasswordWarning =>
+      'Senza questa password il backup non si può aprire, da nessuno: nemmeno da LEO. Conservala in un posto sicuro.';
+
+  @override
+  String get backupWorking => 'Un momento…';
+
+  @override
+  String backupSaved(String name) {
+    return 'Backup salvato: $name';
+  }
+
+  @override
+  String backupRestored(int added, int updated) {
+    return 'Ripristino completato: $added voci nuove, $updated aggiornate.';
+  }
+
+  @override
+  String get backupRestoreExplain =>
+      'I dati del file si aggiungono a quelli presenti; una voce già presente viene sostituita solo se nel backup è più recente. Non viene cancellato nulla.';
+
+  @override
+  String get backupErrorPassword => 'Password errata.';
+
+  @override
+  String get backupErrorFile => 'Questo file non è un backup di LEO.';
+
+  @override
+  String get backupErrorVersion =>
+      'Questo backup è stato creato da una versione più recente di LEO.';
+
+  @override
+  String get backupLastExport => 'Esporta';
+
+  @override
+  String get profileTools => 'Dati';
 }

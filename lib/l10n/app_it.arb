@@ -88,7 +88,7 @@
       }
     }
   },
-  "ageNewborn": "Nato oggi",
+  "ageNewborn": "Primo giorno di vita",
   "ageCorrected": "Età corretta: {age}",
   "@ageCorrected": {
     "placeholders": {
@@ -102,17 +102,6 @@
     "placeholders": {
       "date": {
         "type": "String"
-      }
-    }
-  },
-  "gestationShort": "Nato a {weeks}+{days} settimane",
-  "@gestationShort": {
-    "placeholders": {
-      "weeks": {
-        "type": "int"
-      },
-      "days": {
-        "type": "int"
       }
     }
   },
@@ -379,5 +368,158 @@
         "type": "String"
       }
     }
-  }
+  },
+  "reportTitle": "Riepilogo per la visita pediatrica",
+  "reportPeriod": "Periodo: {from} – {to}",
+  "@reportPeriod": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "reportBorn": "Data di nascita: {date}",
+  "@reportBorn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reportGestation": "Età gestazionale alla nascita: {weeks}+{days} settimane",
+  "@reportGestation": {
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "reportSexFemale": "Femmina",
+  "reportSexMale": "Maschio",
+  "reportSexUnset": "Sesso non indicato",
+  "reportQuestions": "Domande per il pediatra",
+  "reportDays": "Riepilogo giornaliero",
+  "reportColDay": "Giorno",
+  "reportColFeeds": "Poppate (tempo)",
+  "reportColBottles": "Biberon (ml)",
+  "reportColSleep": "Sonno",
+  "reportColDiapers": "Pannolini",
+  "reportMeasures": "Misure del periodo",
+  "reportNoMeasures": "Nessuna misura nel periodo.",
+  "reportColDate": "Data",
+  "reportColAge": "Età",
+  "reportColWeight": "Peso (kg)",
+  "reportColLength": "Lunghezza (cm)",
+  "reportColHead": "Cranio (cm)",
+  "reportColPct": "Pct OMS",
+  "reportCharts": "Curve di crescita OMS (tutte le misure fino al {date})",
+  "@reportCharts": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reportNotes": "Note, temperature, farmaci",
+  "reportNoNotes": "Nessuna nota nel periodo.",
+  "reportFooter": "Generato da LEO il {date}. Dati inseriti dal genitore: non è un referto. Percentili: {source}; per i nati pretermine calcolati sull'età corretta.",
+  "@reportFooter": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "reportPage": "Pagina {page} di {pages}",
+  "@reportPage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "pages": {
+        "type": "int"
+      }
+    }
+  },
+  "exportTitle": "Esporta per il pediatra",
+  "exportSubtitle": "Un PDF con riepilogo, misure, curve e note da portare alla visita.",
+  "exportLast7": "Ultimi 7 giorni",
+  "exportLast30": "Ultimi 30 giorni",
+  "exportCustom": "Date a scelta",
+  "exportFrom": "Dal",
+  "exportTo": "Al",
+  "exportQuestionsHint": "Domande da fare (facoltative), una per riga",
+  "exportCreate": "Crea PDF",
+  "exportDone": "PDF creato: {name}",
+  "@exportDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "exportPrivacy": "Il PDF contiene dati sanitari di tuo figlio: condividilo solo con chi lo cura.",
+  "pctBelow1": "<1°",
+  "pctAbove99": ">99°",
+  "pctValue": "{n}°",
+  "@pctValue": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "durationH": "{h} h",
+  "@durationH": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      }
+    }
+  },
+  "backupTitle": "Backup e ripristino",
+  "backupSubtitle": "Salva tutti i dati in un file protetto da password.",
+  "backupExplain": "I dati di LEO restano solo su questo dispositivo: se cancelli i dati del browser o cambi telefono, li perdi. Un backup è un file da conservare (per esempio su Drive o in una mail a te stesso) da cui puoi recuperarli.",
+  "backupCreate": "Crea backup",
+  "backupRestore": "Ripristina da file",
+  "backupPassword": "Password del backup",
+  "backupPasswordRepeat": "Ripeti la password",
+  "backupPasswordShort": "Almeno 8 caratteri",
+  "backupPasswordMismatch": "Le password non coincidono",
+  "backupPasswordWarning": "Senza questa password il backup non si può aprire, da nessuno: nemmeno da LEO. Conservala in un posto sicuro.",
+  "backupWorking": "Un momento…",
+  "backupSaved": "Backup salvato: {name}",
+  "@backupSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "backupRestored": "Ripristino completato: {added} voci nuove, {updated} aggiornate.",
+  "@backupRestored": {
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "updated": {
+        "type": "int"
+      }
+    }
+  },
+  "backupRestoreExplain": "I dati del file si aggiungono a quelli presenti; una voce già presente viene sostituita solo se nel backup è più recente. Non viene cancellato nulla.",
+  "backupErrorPassword": "Password errata.",
+  "backupErrorFile": "Questo file non è un backup di LEO.",
+  "backupErrorVersion": "Questo backup è stato creato da una versione più recente di LEO.",
+  "backupLastExport": "Esporta",
+  "profileTools": "Dati"
 }
