@@ -469,4 +469,98 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get noDetails => '—';
+
+  @override
+  String get crescitaWeight => 'Peso';
+
+  @override
+  String get crescitaLength => 'Lunghezza';
+
+  @override
+  String get crescitaHead => 'Cranio';
+
+  @override
+  String get crescitaAxisMonths => 'mesi';
+
+  @override
+  String get crescitaNoSex =>
+      'Indica il sesso nel profilo per vedere le curve OMS: per ora il grafico mostra solo le tue misure.';
+
+  @override
+  String get crescitaCorrected =>
+      'Nato pretermine: le misure sono posizionate secondo l\'età corretta.';
+
+  @override
+  String get crescitaBeforeTerm =>
+      'Le misure prese prima del termine previsto non sono confrontabili con queste curve: compaiono solo nell\'elenco.';
+
+  @override
+  String get crescitaBeyond =>
+      'Le curve OMS di LEO arrivano a 24 mesi: le misure successive compaiono solo nell\'elenco.';
+
+  @override
+  String get crescitaLegend =>
+      'Linee: 3°, 15°, 50°, 85° e 97° percentile OMS. Tocca un punto o una misura per i dettagli.';
+
+  @override
+  String get crescitaDisclaimer =>
+      'I grafici descrivono le misure registrate e non sono una valutazione: l\'andamento della crescita lo valuta il pediatra.';
+
+  @override
+  String crescitaSource(String source) {
+    return 'Fonte: $source';
+  }
+
+  @override
+  String get crescitaEmptyIndicator =>
+      'Nessuna misura di questo tipo. Basta registrarne una.';
+
+  @override
+  String get crescitaAdd => 'Aggiungi misura';
+
+  @override
+  String get crescitaHistory => 'Storico';
+
+  @override
+  String percentileAbout(int n) {
+    return 'circa $n° percentile';
+  }
+
+  @override
+  String get percentileBelow1 => 'sotto il 1° percentile';
+
+  @override
+  String get percentileAbove99 => 'sopra il 99° percentile';
+
+  @override
+  String percentileExplain(int n) {
+    return 'Il percentile indica la posizione rispetto ai bambini dello standard OMS della stessa età e dello stesso sesso: al $n° percentile, circa $n bambini su 100 hanno un valore più basso.';
+  }
+
+  @override
+  String get percentileExplainExtreme =>
+      'Il percentile indica la posizione rispetto ai bambini dello standard OMS della stessa età e dello stesso sesso.';
+
+  @override
+  String get percentileCaution =>
+      'Un singolo valore non dice se la crescita va bene: conta l\'andamento nel tempo. Per qualsiasi dubbio, parlane con il pediatra.';
+
+  @override
+  String get percentileNoSex =>
+      'Percentile non disponibile: manca il sesso nel profilo.';
+
+  @override
+  String get percentileBeforeTerm =>
+      'Percentile non disponibile: misura presa prima del termine previsto.';
+
+  @override
+  String get percentileBeyond => 'Percentile non disponibile: oltre i 24 mesi.';
+
+  @override
+  String ageAt(String age) {
+    return 'Età: $age';
+  }
+
+  @override
+  String get close => 'Chiudi';
 }

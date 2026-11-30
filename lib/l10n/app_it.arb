@@ -300,5 +300,58 @@
       }
     }
   },
-  "noDetails": "—"
+  "noDetails": "—",
+  "crescitaWeight": "Peso",
+  "crescitaLength": "Lunghezza",
+  "crescitaHead": "Cranio",
+  "crescitaAxisMonths": "mesi",
+  "crescitaNoSex": "Indica il sesso nel profilo per vedere le curve OMS: per ora il grafico mostra solo le tue misure.",
+  "crescitaCorrected": "Nato pretermine: le misure sono posizionate secondo l'età corretta.",
+  "crescitaBeforeTerm": "Le misure prese prima del termine previsto non sono confrontabili con queste curve: compaiono solo nell'elenco.",
+  "crescitaBeyond": "Le curve OMS di LEO arrivano a 24 mesi: le misure successive compaiono solo nell'elenco.",
+  "crescitaLegend": "Linee: 3°, 15°, 50°, 85° e 97° percentile OMS. Tocca un punto o una misura per i dettagli.",
+  "crescitaDisclaimer": "I grafici descrivono le misure registrate e non sono una valutazione: l'andamento della crescita lo valuta il pediatra.",
+  "crescitaSource": "Fonte: {source}",
+  "@crescitaSource": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "crescitaEmptyIndicator": "Nessuna misura di questo tipo. Basta registrarne una.",
+  "crescitaAdd": "Aggiungi misura",
+  "crescitaHistory": "Storico",
+  "percentileAbout": "circa {n}° percentile",
+  "@percentileAbout": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "percentileBelow1": "sotto il 1° percentile",
+  "percentileAbove99": "sopra il 99° percentile",
+  "percentileExplain": "Il percentile indica la posizione rispetto ai bambini dello standard OMS della stessa età e dello stesso sesso: al {n}° percentile, circa {n} bambini su 100 hanno un valore più basso.",
+  "@percentileExplain": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "percentileExplainExtreme": "Il percentile indica la posizione rispetto ai bambini dello standard OMS della stessa età e dello stesso sesso.",
+  "percentileCaution": "Un singolo valore non dice se la crescita va bene: conta l'andamento nel tempo. Per qualsiasi dubbio, parlane con il pediatra.",
+  "percentileNoSex": "Percentile non disponibile: manca il sesso nel profilo.",
+  "percentileBeforeTerm": "Percentile non disponibile: misura presa prima del termine previsto.",
+  "percentileBeyond": "Percentile non disponibile: oltre i 24 mesi.",
+  "ageAt": "Età: {age}",
+  "@ageAt": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "close": "Chiudi"
 }

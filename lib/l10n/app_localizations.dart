@@ -867,6 +867,156 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'—'**
   String get noDetails;
+
+  /// No description provided for @crescitaWeight.
+  ///
+  /// In it, this message translates to:
+  /// **'Peso'**
+  String get crescitaWeight;
+
+  /// No description provided for @crescitaLength.
+  ///
+  /// In it, this message translates to:
+  /// **'Lunghezza'**
+  String get crescitaLength;
+
+  /// No description provided for @crescitaHead.
+  ///
+  /// In it, this message translates to:
+  /// **'Cranio'**
+  String get crescitaHead;
+
+  /// No description provided for @crescitaAxisMonths.
+  ///
+  /// In it, this message translates to:
+  /// **'mesi'**
+  String get crescitaAxisMonths;
+
+  /// No description provided for @crescitaNoSex.
+  ///
+  /// In it, this message translates to:
+  /// **'Indica il sesso nel profilo per vedere le curve OMS: per ora il grafico mostra solo le tue misure.'**
+  String get crescitaNoSex;
+
+  /// No description provided for @crescitaCorrected.
+  ///
+  /// In it, this message translates to:
+  /// **'Nato pretermine: le misure sono posizionate secondo l\'età corretta.'**
+  String get crescitaCorrected;
+
+  /// No description provided for @crescitaBeforeTerm.
+  ///
+  /// In it, this message translates to:
+  /// **'Le misure prese prima del termine previsto non sono confrontabili con queste curve: compaiono solo nell\'elenco.'**
+  String get crescitaBeforeTerm;
+
+  /// No description provided for @crescitaBeyond.
+  ///
+  /// In it, this message translates to:
+  /// **'Le curve OMS di LEO arrivano a 24 mesi: le misure successive compaiono solo nell\'elenco.'**
+  String get crescitaBeyond;
+
+  /// No description provided for @crescitaLegend.
+  ///
+  /// In it, this message translates to:
+  /// **'Linee: 3°, 15°, 50°, 85° e 97° percentile OMS. Tocca un punto o una misura per i dettagli.'**
+  String get crescitaLegend;
+
+  /// No description provided for @crescitaDisclaimer.
+  ///
+  /// In it, this message translates to:
+  /// **'I grafici descrivono le misure registrate e non sono una valutazione: l\'andamento della crescita lo valuta il pediatra.'**
+  String get crescitaDisclaimer;
+
+  /// No description provided for @crescitaSource.
+  ///
+  /// In it, this message translates to:
+  /// **'Fonte: {source}'**
+  String crescitaSource(String source);
+
+  /// No description provided for @crescitaEmptyIndicator.
+  ///
+  /// In it, this message translates to:
+  /// **'Nessuna misura di questo tipo. Basta registrarne una.'**
+  String get crescitaEmptyIndicator;
+
+  /// No description provided for @crescitaAdd.
+  ///
+  /// In it, this message translates to:
+  /// **'Aggiungi misura'**
+  String get crescitaAdd;
+
+  /// No description provided for @crescitaHistory.
+  ///
+  /// In it, this message translates to:
+  /// **'Storico'**
+  String get crescitaHistory;
+
+  /// No description provided for @percentileAbout.
+  ///
+  /// In it, this message translates to:
+  /// **'circa {n}° percentile'**
+  String percentileAbout(int n);
+
+  /// No description provided for @percentileBelow1.
+  ///
+  /// In it, this message translates to:
+  /// **'sotto il 1° percentile'**
+  String get percentileBelow1;
+
+  /// No description provided for @percentileAbove99.
+  ///
+  /// In it, this message translates to:
+  /// **'sopra il 99° percentile'**
+  String get percentileAbove99;
+
+  /// No description provided for @percentileExplain.
+  ///
+  /// In it, this message translates to:
+  /// **'Il percentile indica la posizione rispetto ai bambini dello standard OMS della stessa età e dello stesso sesso: al {n}° percentile, circa {n} bambini su 100 hanno un valore più basso.'**
+  String percentileExplain(int n);
+
+  /// No description provided for @percentileExplainExtreme.
+  ///
+  /// In it, this message translates to:
+  /// **'Il percentile indica la posizione rispetto ai bambini dello standard OMS della stessa età e dello stesso sesso.'**
+  String get percentileExplainExtreme;
+
+  /// No description provided for @percentileCaution.
+  ///
+  /// In it, this message translates to:
+  /// **'Un singolo valore non dice se la crescita va bene: conta l\'andamento nel tempo. Per qualsiasi dubbio, parlane con il pediatra.'**
+  String get percentileCaution;
+
+  /// No description provided for @percentileNoSex.
+  ///
+  /// In it, this message translates to:
+  /// **'Percentile non disponibile: manca il sesso nel profilo.'**
+  String get percentileNoSex;
+
+  /// No description provided for @percentileBeforeTerm.
+  ///
+  /// In it, this message translates to:
+  /// **'Percentile non disponibile: misura presa prima del termine previsto.'**
+  String get percentileBeforeTerm;
+
+  /// No description provided for @percentileBeyond.
+  ///
+  /// In it, this message translates to:
+  /// **'Percentile non disponibile: oltre i 24 mesi.'**
+  String get percentileBeyond;
+
+  /// No description provided for @ageAt.
+  ///
+  /// In it, this message translates to:
+  /// **'Età: {age}'**
+  String ageAt(String age);
+
+  /// No description provided for @close.
+  ///
+  /// In it, this message translates to:
+  /// **'Chiudi'**
+  String get close;
 }
 
 class _AppLocalizationsDelegate
