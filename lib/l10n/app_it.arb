@@ -1,0 +1,19 @@
+{
+  "@@locale": "it",
+  "appTitle": "LEO",
+  "payoff": "Grow. Learn. Care.",
+  "navHome": "Home",
+  "navDiario": "Diario",
+  "navCrescita": "Crescita",
+  "navProfilo": "Profilo",
+  "homeGreeting": "Ciao!",
+  "homeSubtitle": "Ecco la giornata in sintesi.",
+  "homeEmpty": "Aggiungi il profilo del bambino per iniziare.",
+  "diarioTitle": "Diario",
+  "diarioEmpty": "Nessun evento registrato oggi.",
+  "crescitaTitle": "Crescita",
+  "crescitaEmpty": "Nessuna misura registrata.",
+  "profiloTitle": "Profilo",
+  "profiloEmpty": "Nessun bambino ancora.",
+  "comingSoon": "In costruzione"
+}
