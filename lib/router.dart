@@ -35,10 +35,7 @@ GoRouter buildRouter() => GoRouter(
         ),
         StatefulShellBranch(
           routes: [
-            GoRoute(
-              path: '/profilo',
-              builder: (_, _) => const ProfiloScreen(),
-            ),
+            GoRoute(path: '/profilo', builder: (_, _) => const ProfiloScreen()),
           ],
         ),
       ],
