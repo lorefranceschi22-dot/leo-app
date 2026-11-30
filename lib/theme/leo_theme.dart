@@ -98,6 +98,43 @@ abstract final class LeoTheme {
           ),
         ),
       ),
+      // Material usa il colore primario (teal) per testo e bordi dei
+      // pulsanti secondari: su fondo chiaro fa 2:1. Qui si usa il navy.
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: LeoColors.navy,
+          side: const BorderSide(color: LeoColors.navy),
+          minimumSize: const Size(64, 48),
+          textStyle: const TextStyle(
+            fontFamily: body,
+            fontWeight: FontWeight.w600,
+            fontSize: 15,
+          ),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          foregroundColor: LeoColors.navy,
+          textStyle: const TextStyle(
+            fontFamily: body,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ),
+      snackBarTheme: const SnackBarThemeData(
+        backgroundColor: LeoColors.navy,
+        actionTextColor: LeoColors.teal, // 7,7:1 sul navy
+        contentTextStyle: TextStyle(fontFamily: body, color: Colors.white),
+      ),
+      inputDecorationTheme: const InputDecorationTheme(
+        floatingLabelStyle: TextStyle(color: LeoColors.tealText),
+        focusedBorder: UnderlineInputBorder(
+          borderSide: BorderSide(color: LeoColors.tealText, width: 2),
+        ),
+      ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           // Target touch ampio: uso con una mano (PDF, sezione 19).

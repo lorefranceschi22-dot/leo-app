@@ -16,11 +16,9 @@
   "profiloTitle": "Profilo",
   "profiloEmpty": "Nessun bambino ancora.",
   "comingSoon": "In costruzione",
-
   "welcomeTitle": "Benvenuto in LEO",
   "welcomeBody": "Iniziamo dal profilo del tuo bambino. Bastano nome e data di nascita: il resto puoi aggiungerlo quando vuoi.",
   "welcomePrivacy": "I dati restano solo su questo dispositivo.",
-
   "childNew": "Nuovo bambino",
   "childEdit": "Modifica profilo",
   "childAdd": "Aggiungi bambino",
@@ -46,23 +44,261 @@
   "delete": "Elimina",
   "edit": "Modifica",
   "childDeleteTitle": "Eliminare il profilo di {name}?",
-  "@childDeleteTitle": {"placeholders": {"name": {"type": "String"}}},
+  "@childDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "childDeleteBody": "Verranno nascosti anche il diario e le misure. Potrai annullare subito; dopo 7 giorni l'eliminazione diventa definitiva.",
   "childDeleted": "Profilo di {name} eliminato",
-  "@childDeleted": {"placeholders": {"name": {"type": "String"}}},
+  "@childDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "childSelected": "Selezionato",
-
   "ageMonths": "{count, plural, =1{1 mese} other{{count} mesi}}",
-  "@ageMonths": {"placeholders": {"count": {"type": "int"}}},
+  "@ageMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "ageDays": "{count, plural, =1{1 giorno} other{{count} giorni}}",
-  "@ageDays": {"placeholders": {"count": {"type": "int"}}},
+  "@ageDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "ageJoin": "{months} e {days}",
-  "@ageJoin": {"placeholders": {"months": {"type": "String"}, "days": {"type": "String"}}},
+  "@ageJoin": {
+    "placeholders": {
+      "months": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
   "ageNewborn": "Nato oggi",
   "ageCorrected": "Età corretta: {age}",
-  "@ageCorrected": {"placeholders": {"age": {"type": "String"}}},
+  "@ageCorrected": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
   "ageBeforeTerm": "Termine previsto: {date}",
-  "@ageBeforeTerm": {"placeholders": {"date": {"type": "String"}}},
+  "@ageBeforeTerm": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "gestationShort": "Nato a {weeks}+{days} settimane",
-  "@gestationShort": {"placeholders": {"weeks": {"type": "int"}, "days": {"type": "int"}}}
+  "@gestationShort": {
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "eventBreastfeeding": "Allattamento",
+  "eventBottle": "Biberon",
+  "eventSleep": "Sonno",
+  "eventDiaper": "Pannolino",
+  "eventMeasure": "Misure",
+  "eventOther": "Altro",
+  "eventNote": "Nota",
+  "sideLeft": "Sinistro",
+  "sideRight": "Destro",
+  "sideLeftShort": "SX",
+  "sideRightShort": "DX",
+  "lastSide": "Ultima volta: {side}",
+  "@lastSide": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "startLeft": "Avvia SX",
+  "startRight": "Avvia DX",
+  "switchTo": "Passa a {side}",
+  "@switchTo": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "pause": "Pausa",
+  "resume": "Riprendi",
+  "stop": "Fine",
+  "paused": "In pausa",
+  "useTimer": "Timer",
+  "manualEntry": "A mano",
+  "minutesLeft": "Minuti SX",
+  "minutesRight": "Minuti DX",
+  "feedingNeedsMinutes": "Inserisci i minuti di almeno un lato",
+  "startTime": "Inizio",
+  "endTime": "Fine",
+  "time": "Ora",
+  "date": "Data",
+  "startNow": "Inizia ora",
+  "endBeforeStart": "La fine deve essere dopo l'inizio",
+  "timeInFuture": "L'orario non può essere nel futuro",
+  "bottleMl": "Quantità (ml)",
+  "bottleMlInvalid": "Inserisci i ml (1–500)",
+  "milkBreast": "Materno",
+  "milkFormula": "Formula",
+  "milkOther": "Altro",
+  "diaperPee": "Pipì",
+  "diaperPoo": "Cacca",
+  "diaperBoth": "Entrambi",
+  "otherTemperature": "Temperatura",
+  "otherMedicine": "Vitamina o farmaco",
+  "otherBath": "Bagnetto",
+  "otherNote": "Nota",
+  "temperatureValue": "Temperatura (°C)",
+  "temperatureInvalid": "Valore tra 34 e 43 °C",
+  "medicineText": "Cosa è stato dato",
+  "medicineHelp": "LEO registra solo ciò che scrivi: non suggerisce né controlla dosi. Segui le indicazioni del pediatra.",
+  "textRequired": "Scrivi qualcosa",
+  "noteOptional": "Nota (facoltativa)",
+  "measureWeight": "Peso (kg)",
+  "measureLength": "Lunghezza (cm)",
+  "measureHead": "Circonferenza cranica (cm)",
+  "measureAtLeastOne": "Inserisci almeno una misura",
+  "measureInvalid": "Valore non valido",
+  "measureHelp": "Basta una sola misura; le altre puoi lasciarle vuote.",
+  "savedWhat": "Registrato: {what}",
+  "@savedWhat": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "deletedWhat": "Eliminato: {what}",
+  "@deletedWhat": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "ongoing": "In corso",
+  "alreadyRunning": "Già in corso",
+  "today": "Oggi",
+  "yesterday": "Ieri",
+  "previousDay": "Giorno precedente",
+  "nextDay": "Giorno successivo",
+  "registerTitle": "Registra",
+  "summaryFeeds": "{count, plural, =1{1 poppata} other{{count} poppate}}",
+  "@summaryFeeds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "summaryBottles": "{count} biberon · {ml} ml",
+  "@summaryBottles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "ml": {
+        "type": "int"
+      }
+    }
+  },
+  "summaryDiapers": "{count, plural, =1{1 pannolino} other{{count} pannolini}}",
+  "@summaryDiapers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "summarySleep": "Sonno {duration}",
+  "@summarySleep": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "durationHm": "{h} h {m} min",
+  "@durationHm": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "durationM": "{m} min",
+  "@durationM": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "ml": "{ml} ml",
+  "@ml": {
+    "placeholders": {
+      "ml": {
+        "type": "int"
+      }
+    }
+  },
+  "feedingSides": "SX {left} · DX {right}",
+  "@feedingSides": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "right": {
+        "type": "String"
+      }
+    }
+  },
+  "sleepFromTo": "{from} – {to}",
+  "@sleepFromTo": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "celsius": "{value} °C",
+  "@celsius": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "noDetails": "—"
 }

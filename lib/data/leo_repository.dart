@@ -141,6 +141,49 @@ class LeoRepository {
     return id;
   }
 
+  /// L'ultimo evento di un tipo (es. per suggerire il lato del seno).
+  Stream<DiaryEvent?> watchLastOfType(String childId, EventType type) =>
+      (db.select(db.diaryEvents)
+            ..where(
+              (e) =>
+                  e.childId.equals(childId) &
+                  e.deletedAt.isNull() &
+                  e.type.equalsValue(type),
+            )
+            ..orderBy([(e) => OrderingTerm.desc(e.startAt)])
+            ..limit(1))
+          .watchSingleOrNull();
+
+  /// Modifica una voce esistente dal suo pannello.
+  Future<void> editEvent(
+    DiaryEvent e, {
+    required DateTime startAt,
+    DateTime? endAt,
+    Map<String, Object?>? details,
+    String? note,
+  }) {
+    if (endAt != null && endAt.isBefore(startAt)) {
+      throw ArgumentError('La fine non può precedere l’inizio.');
+    }
+    return updateEvent(
+      e.copyWith(
+        startAt: startAt,
+        endAt: Value(endAt),
+        details: Value(details == null ? null : jsonEncode(details)),
+        note: Value(note),
+      ),
+    );
+  }
+
+  /// Aggiorna solo i dettagli JSON (es. il timer dell'allattamento).
+  Future<void> updateDetails(String id, Map<String, Object?> details) =>
+      (db.update(db.diaryEvents)..where((e) => e.id.equals(id))).write(
+        DiaryEventsCompanion(
+          details: Value(jsonEncode(details)),
+          updatedAt: Value(_now()),
+        ),
+      );
+
   /// Chiude un evento in corso (ferma il timer).
   Future<void> stopEvent(String id, {DateTime? endAt}) async {
     final end = endAt ?? _now();
@@ -173,6 +216,23 @@ class LeoRepository {
             ..where((m) => m.childId.equals(childId) & m.deletedAt.isNull())
             ..orderBy([(m) => OrderingTerm.asc(m.measuredAt)]))
           .watch();
+
+  /// Misure prese nel giorno locale [day], per la timeline del diario.
+  Stream<List<Measurement>> watchMeasurementsOfDay(
+    String childId,
+    DateTime day,
+  ) {
+    final from = DateTime(day.year, day.month, day.day);
+    final to = DateTime(day.year, day.month, day.day + 1);
+    return (db.select(db.measurements)..where(
+          (m) =>
+              m.childId.equals(childId) &
+              m.deletedAt.isNull() &
+              m.measuredAt.isBiggerOrEqualValue(from) &
+              m.measuredAt.isSmallerThanValue(to),
+        ))
+        .watch();
+  }
 
   /// Basta una sola misura; le altre restano vuote (nessuna interpolazione).
   Future<String> addMeasurement({

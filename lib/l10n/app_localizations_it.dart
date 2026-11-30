@@ -202,4 +202,271 @@ class AppLocalizationsIt extends AppLocalizations {
   String gestationShort(int weeks, int days) {
     return 'Nato a $weeks+$days settimane';
   }
+
+  @override
+  String get eventBreastfeeding => 'Allattamento';
+
+  @override
+  String get eventBottle => 'Biberon';
+
+  @override
+  String get eventSleep => 'Sonno';
+
+  @override
+  String get eventDiaper => 'Pannolino';
+
+  @override
+  String get eventMeasure => 'Misure';
+
+  @override
+  String get eventOther => 'Altro';
+
+  @override
+  String get eventNote => 'Nota';
+
+  @override
+  String get sideLeft => 'Sinistro';
+
+  @override
+  String get sideRight => 'Destro';
+
+  @override
+  String get sideLeftShort => 'SX';
+
+  @override
+  String get sideRightShort => 'DX';
+
+  @override
+  String lastSide(String side) {
+    return 'Ultima volta: $side';
+  }
+
+  @override
+  String get startLeft => 'Avvia SX';
+
+  @override
+  String get startRight => 'Avvia DX';
+
+  @override
+  String switchTo(String side) {
+    return 'Passa a $side';
+  }
+
+  @override
+  String get pause => 'Pausa';
+
+  @override
+  String get resume => 'Riprendi';
+
+  @override
+  String get stop => 'Fine';
+
+  @override
+  String get paused => 'In pausa';
+
+  @override
+  String get useTimer => 'Timer';
+
+  @override
+  String get manualEntry => 'A mano';
+
+  @override
+  String get minutesLeft => 'Minuti SX';
+
+  @override
+  String get minutesRight => 'Minuti DX';
+
+  @override
+  String get feedingNeedsMinutes => 'Inserisci i minuti di almeno un lato';
+
+  @override
+  String get startTime => 'Inizio';
+
+  @override
+  String get endTime => 'Fine';
+
+  @override
+  String get time => 'Ora';
+
+  @override
+  String get date => 'Data';
+
+  @override
+  String get startNow => 'Inizia ora';
+
+  @override
+  String get endBeforeStart => 'La fine deve essere dopo l\'inizio';
+
+  @override
+  String get timeInFuture => 'L\'orario non può essere nel futuro';
+
+  @override
+  String get bottleMl => 'Quantità (ml)';
+
+  @override
+  String get bottleMlInvalid => 'Inserisci i ml (1–500)';
+
+  @override
+  String get milkBreast => 'Materno';
+
+  @override
+  String get milkFormula => 'Formula';
+
+  @override
+  String get milkOther => 'Altro';
+
+  @override
+  String get diaperPee => 'Pipì';
+
+  @override
+  String get diaperPoo => 'Cacca';
+
+  @override
+  String get diaperBoth => 'Entrambi';
+
+  @override
+  String get otherTemperature => 'Temperatura';
+
+  @override
+  String get otherMedicine => 'Vitamina o farmaco';
+
+  @override
+  String get otherBath => 'Bagnetto';
+
+  @override
+  String get otherNote => 'Nota';
+
+  @override
+  String get temperatureValue => 'Temperatura (°C)';
+
+  @override
+  String get temperatureInvalid => 'Valore tra 34 e 43 °C';
+
+  @override
+  String get medicineText => 'Cosa è stato dato';
+
+  @override
+  String get medicineHelp =>
+      'LEO registra solo ciò che scrivi: non suggerisce né controlla dosi. Segui le indicazioni del pediatra.';
+
+  @override
+  String get textRequired => 'Scrivi qualcosa';
+
+  @override
+  String get noteOptional => 'Nota (facoltativa)';
+
+  @override
+  String get measureWeight => 'Peso (kg)';
+
+  @override
+  String get measureLength => 'Lunghezza (cm)';
+
+  @override
+  String get measureHead => 'Circonferenza cranica (cm)';
+
+  @override
+  String get measureAtLeastOne => 'Inserisci almeno una misura';
+
+  @override
+  String get measureInvalid => 'Valore non valido';
+
+  @override
+  String get measureHelp =>
+      'Basta una sola misura; le altre puoi lasciarle vuote.';
+
+  @override
+  String savedWhat(String what) {
+    return 'Registrato: $what';
+  }
+
+  @override
+  String deletedWhat(String what) {
+    return 'Eliminato: $what';
+  }
+
+  @override
+  String get ongoing => 'In corso';
+
+  @override
+  String get alreadyRunning => 'Già in corso';
+
+  @override
+  String get today => 'Oggi';
+
+  @override
+  String get yesterday => 'Ieri';
+
+  @override
+  String get previousDay => 'Giorno precedente';
+
+  @override
+  String get nextDay => 'Giorno successivo';
+
+  @override
+  String get registerTitle => 'Registra';
+
+  @override
+  String summaryFeeds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count poppate',
+      one: '1 poppata',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String summaryBottles(int count, int ml) {
+    return '$count biberon · $ml ml';
+  }
+
+  @override
+  String summaryDiapers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pannolini',
+      one: '1 pannolino',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String summarySleep(String duration) {
+    return 'Sonno $duration';
+  }
+
+  @override
+  String durationHm(int h, int m) {
+    return '$h h $m min';
+  }
+
+  @override
+  String durationM(int m) {
+    return '$m min';
+  }
+
+  @override
+  String ml(int ml) {
+    return '$ml ml';
+  }
+
+  @override
+  String feedingSides(String left, String right) {
+    return 'SX $left · DX $right';
+  }
+
+  @override
+  String sleepFromTo(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String celsius(String value) {
+    return '$value °C';
+  }
+
+  @override
+  String get noDetails => '—';
 }

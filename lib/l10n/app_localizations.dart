@@ -417,6 +417,456 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Nato a {weeks}+{days} settimane'**
   String gestationShort(int weeks, int days);
+
+  /// No description provided for @eventBreastfeeding.
+  ///
+  /// In it, this message translates to:
+  /// **'Allattamento'**
+  String get eventBreastfeeding;
+
+  /// No description provided for @eventBottle.
+  ///
+  /// In it, this message translates to:
+  /// **'Biberon'**
+  String get eventBottle;
+
+  /// No description provided for @eventSleep.
+  ///
+  /// In it, this message translates to:
+  /// **'Sonno'**
+  String get eventSleep;
+
+  /// No description provided for @eventDiaper.
+  ///
+  /// In it, this message translates to:
+  /// **'Pannolino'**
+  String get eventDiaper;
+
+  /// No description provided for @eventMeasure.
+  ///
+  /// In it, this message translates to:
+  /// **'Misure'**
+  String get eventMeasure;
+
+  /// No description provided for @eventOther.
+  ///
+  /// In it, this message translates to:
+  /// **'Altro'**
+  String get eventOther;
+
+  /// No description provided for @eventNote.
+  ///
+  /// In it, this message translates to:
+  /// **'Nota'**
+  String get eventNote;
+
+  /// No description provided for @sideLeft.
+  ///
+  /// In it, this message translates to:
+  /// **'Sinistro'**
+  String get sideLeft;
+
+  /// No description provided for @sideRight.
+  ///
+  /// In it, this message translates to:
+  /// **'Destro'**
+  String get sideRight;
+
+  /// No description provided for @sideLeftShort.
+  ///
+  /// In it, this message translates to:
+  /// **'SX'**
+  String get sideLeftShort;
+
+  /// No description provided for @sideRightShort.
+  ///
+  /// In it, this message translates to:
+  /// **'DX'**
+  String get sideRightShort;
+
+  /// No description provided for @lastSide.
+  ///
+  /// In it, this message translates to:
+  /// **'Ultima volta: {side}'**
+  String lastSide(String side);
+
+  /// No description provided for @startLeft.
+  ///
+  /// In it, this message translates to:
+  /// **'Avvia SX'**
+  String get startLeft;
+
+  /// No description provided for @startRight.
+  ///
+  /// In it, this message translates to:
+  /// **'Avvia DX'**
+  String get startRight;
+
+  /// No description provided for @switchTo.
+  ///
+  /// In it, this message translates to:
+  /// **'Passa a {side}'**
+  String switchTo(String side);
+
+  /// No description provided for @pause.
+  ///
+  /// In it, this message translates to:
+  /// **'Pausa'**
+  String get pause;
+
+  /// No description provided for @resume.
+  ///
+  /// In it, this message translates to:
+  /// **'Riprendi'**
+  String get resume;
+
+  /// No description provided for @stop.
+  ///
+  /// In it, this message translates to:
+  /// **'Fine'**
+  String get stop;
+
+  /// No description provided for @paused.
+  ///
+  /// In it, this message translates to:
+  /// **'In pausa'**
+  String get paused;
+
+  /// No description provided for @useTimer.
+  ///
+  /// In it, this message translates to:
+  /// **'Timer'**
+  String get useTimer;
+
+  /// No description provided for @manualEntry.
+  ///
+  /// In it, this message translates to:
+  /// **'A mano'**
+  String get manualEntry;
+
+  /// No description provided for @minutesLeft.
+  ///
+  /// In it, this message translates to:
+  /// **'Minuti SX'**
+  String get minutesLeft;
+
+  /// No description provided for @minutesRight.
+  ///
+  /// In it, this message translates to:
+  /// **'Minuti DX'**
+  String get minutesRight;
+
+  /// No description provided for @feedingNeedsMinutes.
+  ///
+  /// In it, this message translates to:
+  /// **'Inserisci i minuti di almeno un lato'**
+  String get feedingNeedsMinutes;
+
+  /// No description provided for @startTime.
+  ///
+  /// In it, this message translates to:
+  /// **'Inizio'**
+  String get startTime;
+
+  /// No description provided for @endTime.
+  ///
+  /// In it, this message translates to:
+  /// **'Fine'**
+  String get endTime;
+
+  /// No description provided for @time.
+  ///
+  /// In it, this message translates to:
+  /// **'Ora'**
+  String get time;
+
+  /// No description provided for @date.
+  ///
+  /// In it, this message translates to:
+  /// **'Data'**
+  String get date;
+
+  /// No description provided for @startNow.
+  ///
+  /// In it, this message translates to:
+  /// **'Inizia ora'**
+  String get startNow;
+
+  /// No description provided for @endBeforeStart.
+  ///
+  /// In it, this message translates to:
+  /// **'La fine deve essere dopo l\'inizio'**
+  String get endBeforeStart;
+
+  /// No description provided for @timeInFuture.
+  ///
+  /// In it, this message translates to:
+  /// **'L\'orario non può essere nel futuro'**
+  String get timeInFuture;
+
+  /// No description provided for @bottleMl.
+  ///
+  /// In it, this message translates to:
+  /// **'Quantità (ml)'**
+  String get bottleMl;
+
+  /// No description provided for @bottleMlInvalid.
+  ///
+  /// In it, this message translates to:
+  /// **'Inserisci i ml (1–500)'**
+  String get bottleMlInvalid;
+
+  /// No description provided for @milkBreast.
+  ///
+  /// In it, this message translates to:
+  /// **'Materno'**
+  String get milkBreast;
+
+  /// No description provided for @milkFormula.
+  ///
+  /// In it, this message translates to:
+  /// **'Formula'**
+  String get milkFormula;
+
+  /// No description provided for @milkOther.
+  ///
+  /// In it, this message translates to:
+  /// **'Altro'**
+  String get milkOther;
+
+  /// No description provided for @diaperPee.
+  ///
+  /// In it, this message translates to:
+  /// **'Pipì'**
+  String get diaperPee;
+
+  /// No description provided for @diaperPoo.
+  ///
+  /// In it, this message translates to:
+  /// **'Cacca'**
+  String get diaperPoo;
+
+  /// No description provided for @diaperBoth.
+  ///
+  /// In it, this message translates to:
+  /// **'Entrambi'**
+  String get diaperBoth;
+
+  /// No description provided for @otherTemperature.
+  ///
+  /// In it, this message translates to:
+  /// **'Temperatura'**
+  String get otherTemperature;
+
+  /// No description provided for @otherMedicine.
+  ///
+  /// In it, this message translates to:
+  /// **'Vitamina o farmaco'**
+  String get otherMedicine;
+
+  /// No description provided for @otherBath.
+  ///
+  /// In it, this message translates to:
+  /// **'Bagnetto'**
+  String get otherBath;
+
+  /// No description provided for @otherNote.
+  ///
+  /// In it, this message translates to:
+  /// **'Nota'**
+  String get otherNote;
+
+  /// No description provided for @temperatureValue.
+  ///
+  /// In it, this message translates to:
+  /// **'Temperatura (°C)'**
+  String get temperatureValue;
+
+  /// No description provided for @temperatureInvalid.
+  ///
+  /// In it, this message translates to:
+  /// **'Valore tra 34 e 43 °C'**
+  String get temperatureInvalid;
+
+  /// No description provided for @medicineText.
+  ///
+  /// In it, this message translates to:
+  /// **'Cosa è stato dato'**
+  String get medicineText;
+
+  /// No description provided for @medicineHelp.
+  ///
+  /// In it, this message translates to:
+  /// **'LEO registra solo ciò che scrivi: non suggerisce né controlla dosi. Segui le indicazioni del pediatra.'**
+  String get medicineHelp;
+
+  /// No description provided for @textRequired.
+  ///
+  /// In it, this message translates to:
+  /// **'Scrivi qualcosa'**
+  String get textRequired;
+
+  /// No description provided for @noteOptional.
+  ///
+  /// In it, this message translates to:
+  /// **'Nota (facoltativa)'**
+  String get noteOptional;
+
+  /// No description provided for @measureWeight.
+  ///
+  /// In it, this message translates to:
+  /// **'Peso (kg)'**
+  String get measureWeight;
+
+  /// No description provided for @measureLength.
+  ///
+  /// In it, this message translates to:
+  /// **'Lunghezza (cm)'**
+  String get measureLength;
+
+  /// No description provided for @measureHead.
+  ///
+  /// In it, this message translates to:
+  /// **'Circonferenza cranica (cm)'**
+  String get measureHead;
+
+  /// No description provided for @measureAtLeastOne.
+  ///
+  /// In it, this message translates to:
+  /// **'Inserisci almeno una misura'**
+  String get measureAtLeastOne;
+
+  /// No description provided for @measureInvalid.
+  ///
+  /// In it, this message translates to:
+  /// **'Valore non valido'**
+  String get measureInvalid;
+
+  /// No description provided for @measureHelp.
+  ///
+  /// In it, this message translates to:
+  /// **'Basta una sola misura; le altre puoi lasciarle vuote.'**
+  String get measureHelp;
+
+  /// No description provided for @savedWhat.
+  ///
+  /// In it, this message translates to:
+  /// **'Registrato: {what}'**
+  String savedWhat(String what);
+
+  /// No description provided for @deletedWhat.
+  ///
+  /// In it, this message translates to:
+  /// **'Eliminato: {what}'**
+  String deletedWhat(String what);
+
+  /// No description provided for @ongoing.
+  ///
+  /// In it, this message translates to:
+  /// **'In corso'**
+  String get ongoing;
+
+  /// No description provided for @alreadyRunning.
+  ///
+  /// In it, this message translates to:
+  /// **'Già in corso'**
+  String get alreadyRunning;
+
+  /// No description provided for @today.
+  ///
+  /// In it, this message translates to:
+  /// **'Oggi'**
+  String get today;
+
+  /// No description provided for @yesterday.
+  ///
+  /// In it, this message translates to:
+  /// **'Ieri'**
+  String get yesterday;
+
+  /// No description provided for @previousDay.
+  ///
+  /// In it, this message translates to:
+  /// **'Giorno precedente'**
+  String get previousDay;
+
+  /// No description provided for @nextDay.
+  ///
+  /// In it, this message translates to:
+  /// **'Giorno successivo'**
+  String get nextDay;
+
+  /// No description provided for @registerTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Registra'**
+  String get registerTitle;
+
+  /// No description provided for @summaryFeeds.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{1 poppata} other{{count} poppate}}'**
+  String summaryFeeds(int count);
+
+  /// No description provided for @summaryBottles.
+  ///
+  /// In it, this message translates to:
+  /// **'{count} biberon · {ml} ml'**
+  String summaryBottles(int count, int ml);
+
+  /// No description provided for @summaryDiapers.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{1 pannolino} other{{count} pannolini}}'**
+  String summaryDiapers(int count);
+
+  /// No description provided for @summarySleep.
+  ///
+  /// In it, this message translates to:
+  /// **'Sonno {duration}'**
+  String summarySleep(String duration);
+
+  /// No description provided for @durationHm.
+  ///
+  /// In it, this message translates to:
+  /// **'{h} h {m} min'**
+  String durationHm(int h, int m);
+
+  /// No description provided for @durationM.
+  ///
+  /// In it, this message translates to:
+  /// **'{m} min'**
+  String durationM(int m);
+
+  /// No description provided for @ml.
+  ///
+  /// In it, this message translates to:
+  /// **'{ml} ml'**
+  String ml(int ml);
+
+  /// No description provided for @feedingSides.
+  ///
+  /// In it, this message translates to:
+  /// **'SX {left} · DX {right}'**
+  String feedingSides(String left, String right);
+
+  /// No description provided for @sleepFromTo.
+  ///
+  /// In it, this message translates to:
+  /// **'{from} – {to}'**
+  String sleepFromTo(String from, String to);
+
+  /// No description provided for @celsius.
+  ///
+  /// In it, this message translates to:
+  /// **'{value} °C'**
+  String celsius(String value);
+
+  /// No description provided for @noDetails.
+  ///
+  /// In it, this message translates to:
+  /// **'—'**
+  String get noDetails;
 }
 
 class _AppLocalizationsDelegate
