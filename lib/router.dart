@@ -4,14 +4,29 @@ import 'package:material_ui/material_ui.dart';
 import 'features/crescita/crescita_screen.dart';
 import 'features/diario/diario_screen.dart';
 import 'features/home/home_screen.dart';
+import 'features/onboarding/welcome_screen.dart';
+import 'features/profilo/child_form.dart';
 import 'features/profilo/profilo_screen.dart';
 import 'l10n/app_localizations.dart';
+import 'state/app_state.dart';
+
+final _rootKey = GlobalKey<NavigatorState>();
 
 /// Navigazione principale: quattro destinazioni in basso (MVP).
 /// Agenda e Sviluppo verranno aggiunte quando saranno costruite.
-GoRouter buildRouter() => GoRouter(
+/// Senza bambini salvati si va sempre al benvenuto.
+GoRouter buildRouter(AppState state) => GoRouter(
+  navigatorKey: _rootKey,
   initialLocation: '/home',
+  refreshListenable: state.routeStatus,
+  redirect: (context, route) {
+    if (!state.loaded) return null;
+    final atWelcome = route.matchedLocation == '/benvenuto';
+    if (!state.hasChildren) return atWelcome ? null : '/benvenuto';
+    return atWelcome ? '/home' : null;
+  },
   routes: [
+    GoRoute(path: '/benvenuto', builder: (_, _) => const WelcomeScreen()),
     StatefulShellRoute.indexedStack(
       builder: (context, state, shell) => _Shell(shell: shell),
       branches: [
@@ -35,7 +50,23 @@ GoRouter buildRouter() => GoRouter(
         ),
         StatefulShellBranch(
           routes: [
-            GoRoute(path: '/profilo', builder: (_, _) => const ProfiloScreen()),
+            GoRoute(
+              path: '/profilo',
+              builder: (_, _) => const ProfiloScreen(),
+              routes: [
+                GoRoute(
+                  path: 'nuovo',
+                  parentNavigatorKey: _rootKey,
+                  builder: (_, _) => const ChildFormScreen(),
+                ),
+                GoRoute(
+                  path: 'bambino/:id',
+                  parentNavigatorKey: _rootKey,
+                  builder: (_, s) =>
+                      ChildFormScreen(childId: s.pathParameters['id']),
+                ),
+              ],
+            ),
           ],
         ),
       ],

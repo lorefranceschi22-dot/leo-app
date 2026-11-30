@@ -1,20 +1,24 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../state/app_state.dart';
 import 'leo_repository.dart';
 
-/// Rende il [LeoRepository] disponibile a tutte le schermate.
-class AppScope extends InheritedWidget {
-  const AppScope({super.key, required this.repository, required super.child});
+/// Rende [AppState] (e il suo [LeoRepository]) disponibile alle schermate.
+/// I widget che leggono lo stato si ricostruiscono quando cambia.
+class AppScope extends InheritedNotifier<AppState> {
+  const AppScope({super.key, required AppState state, required super.child})
+    : super(notifier: state);
 
-  final LeoRepository repository;
-
-  static LeoRepository of(BuildContext context) {
+  static AppState stateOf(BuildContext context) {
     final scope = context.dependOnInheritedWidgetOfExactType<AppScope>();
     assert(scope != null, 'AppScope mancante sopra a questo widget');
-    return scope!.repository;
+    return scope!.notifier!;
   }
 
-  @override
-  bool updateShouldNotify(AppScope oldWidget) =>
-      repository != oldWidget.repository;
+  /// Accesso ai dati senza ricostruire il widget a ogni cambio di stato.
+  static LeoRepository of(BuildContext context) {
+    final scope = context.getInheritedWidgetOfExactType<AppScope>();
+    assert(scope != null, 'AppScope mancante sopra a questo widget');
+    return scope!.notifier!.repository;
+  }
 }

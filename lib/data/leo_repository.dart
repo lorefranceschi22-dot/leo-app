@@ -63,6 +63,18 @@ class LeoRepository {
         .replace(child.copyWith(name: child.name.trim(), updatedAt: _now()));
   }
 
+  /// Nasconde il bambino (e quindi i suoi dati); annullabile con
+  /// [restoreChild] per [keepDeletedFor].
+  Future<void> deleteChild(String id) =>
+      (db.update(db.children)..where((c) => c.id.equals(id))).write(
+        ChildrenCompanion(deletedAt: Value(_now())),
+      );
+
+  Future<void> restoreChild(String id) =>
+      (db.update(db.children)..where((c) => c.id.equals(id))).write(
+        const ChildrenCompanion(deletedAt: Value(null)),
+      );
+
   // ----------------------------------------------------------------- Eventi
 
   /// Eventi che toccano il giorno locale [day]: iniziati quel giorno, oppure
@@ -223,6 +235,20 @@ class LeoRepository {
       await (db.delete(
         db.measurements,
       )..where((m) => m.deletedAt.isSmallerThanValue(limit))).go();
+
+      // Bambini cancellati: prima tutti i loro dati, poi il profilo.
+      final gone = db.selectOnly(db.children)
+        ..addColumns([db.children.id])
+        ..where(db.children.deletedAt.isSmallerThanValue(limit));
+      await (db.delete(
+        db.diaryEvents,
+      )..where((e) => e.childId.isInQuery(gone))).go();
+      await (db.delete(
+        db.measurements,
+      )..where((m) => m.childId.isInQuery(gone))).go();
+      await (db.delete(
+        db.children,
+      )..where((c) => c.deletedAt.isSmallerThanValue(limit))).go();
     });
   }
 

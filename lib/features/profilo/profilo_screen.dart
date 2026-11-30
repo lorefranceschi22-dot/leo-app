@@ -1,50 +1,136 @@
+import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/app_scope.dart';
 import '../../data/database.dart';
+import '../../domain/child_age.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/leo_colors.dart';
-import '../../widgets/empty_state.dart';
+import '../../widgets/age_text.dart';
 
-/// Per ora elenca i bambini salvati; il modulo di inserimento arriva nel
-/// passo "Profilo bambino".
+/// Elenco dei bambini: tocco per selezionare, matita per modificare.
 class ProfiloScreen extends StatelessWidget {
   const ProfiloScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final repo = AppScope.of(context);
+    final state = AppScope.stateOf(context);
+    final selectedId = state.selected?.id;
     return Scaffold(
       appBar: AppBar(title: Text(l.profiloTitle)),
-      body: StreamBuilder<List<Child>>(
-        stream: repo.watchChildren(),
-        builder: (context, snap) {
-          // La lettura locale dura pochi millisecondi: niente spinner, che
-          // lampeggerebbe e basta.
-          if (!snap.hasData) return const SizedBox.shrink();
-          final children = snap.data!;
-          if (children.isEmpty) {
-            return EmptyState(
-              icon: Icons.person_rounded,
-              message: l.profiloEmpty,
-              color: LeoColors.purple,
-            );
-          }
-          return ListView(
-            padding: const EdgeInsets.all(16),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          for (final c in state.children) ...[
+            _ChildCard(
+              child: c,
+              selected: c.id == selectedId,
+              onTap: () => state.select(c.id),
+              onEdit: () => context.push('/profilo/bambino/${c.id}'),
+            ),
+            const SizedBox(height: 12),
+          ],
+          OutlinedButton.icon(
+            onPressed: () => context.push('/profilo/nuovo'),
+            icon: const Icon(Icons.add_rounded),
+            label: Text(l.childAdd),
+            style: OutlinedButton.styleFrom(
+              minimumSize: const Size.fromHeight(52),
+              foregroundColor: LeoColors.navy,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ChildCard extends StatelessWidget {
+  const _ChildCard({
+    required this.child,
+    required this.selected,
+    required this.onTap,
+    required this.onEdit,
+  });
+
+  final Child child;
+  final bool selected;
+  final VoidCallback onTap;
+  final VoidCallback onEdit;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final labels = AgeLabels(l);
+    final now = DateTime.now();
+    final corrected = labels.corrected(child, now);
+    final secondary = theme.textTheme.bodyMedium?.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
+    );
+
+    return Card(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+        side: BorderSide(
+          color: selected ? LeoColors.teal : LeoColors.outline,
+          width: selected ? 2 : 1,
+        ),
+      ),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(20),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 14, 4, 14),
+          child: Row(
             children: [
-              for (final c in children)
-                Card(
-                  child: ListTile(
-                    leading: const Icon(Icons.child_care_rounded),
-                    title: Text(c.name),
-                    subtitle: Text(c.birthDate),
-                  ),
+              CircleAvatar(
+                radius: 24,
+                backgroundColor: const Color(0xFFCCF4F1),
+                child: Text(
+                  child.name.characters.first.toUpperCase(),
+                  style: theme.textTheme.titleLarge,
                 ),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(child.name, style: theme.textTheme.titleMedium),
+                    Text(labels.current(child, now), style: secondary),
+                    if (corrected != null) Text(corrected, style: secondary),
+                    Text(
+                      DateFormat(
+                        'd MMMM y',
+                        'it',
+                      ).format(parseYmd(child.birthDate)),
+                      style: secondary,
+                    ),
+                    if (selected)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 4),
+                        child: Text(
+                          l.childSelected,
+                          style: theme.textTheme.labelMedium?.copyWith(
+                            color: LeoColors.tealText,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              IconButton(
+                tooltip: l.edit,
+                icon: const Icon(Icons.edit_outlined),
+                onPressed: onEdit,
+              ),
             ],
-          );
-        },
+          ),
+        ),
       ),
     );
   }

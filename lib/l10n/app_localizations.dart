@@ -189,6 +189,234 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'In costruzione'**
   String get comingSoon;
+
+  /// No description provided for @welcomeTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Benvenuto in LEO'**
+  String get welcomeTitle;
+
+  /// No description provided for @welcomeBody.
+  ///
+  /// In it, this message translates to:
+  /// **'Iniziamo dal profilo del tuo bambino. Bastano nome e data di nascita: il resto puoi aggiungerlo quando vuoi.'**
+  String get welcomeBody;
+
+  /// No description provided for @welcomePrivacy.
+  ///
+  /// In it, this message translates to:
+  /// **'I dati restano solo su questo dispositivo.'**
+  String get welcomePrivacy;
+
+  /// No description provided for @childNew.
+  ///
+  /// In it, this message translates to:
+  /// **'Nuovo bambino'**
+  String get childNew;
+
+  /// No description provided for @childEdit.
+  ///
+  /// In it, this message translates to:
+  /// **'Modifica profilo'**
+  String get childEdit;
+
+  /// No description provided for @childAdd.
+  ///
+  /// In it, this message translates to:
+  /// **'Aggiungi bambino'**
+  String get childAdd;
+
+  /// No description provided for @childName.
+  ///
+  /// In it, this message translates to:
+  /// **'Nome'**
+  String get childName;
+
+  /// No description provided for @childNameRequired.
+  ///
+  /// In it, this message translates to:
+  /// **'Inserisci il nome'**
+  String get childNameRequired;
+
+  /// No description provided for @childBirthDate.
+  ///
+  /// In it, this message translates to:
+  /// **'Data di nascita'**
+  String get childBirthDate;
+
+  /// No description provided for @childBirthDateRequired.
+  ///
+  /// In it, this message translates to:
+  /// **'Scegli la data di nascita'**
+  String get childBirthDateRequired;
+
+  /// No description provided for @childBirthDateFuture.
+  ///
+  /// In it, this message translates to:
+  /// **'La data non può essere nel futuro'**
+  String get childBirthDateFuture;
+
+  /// No description provided for @childSex.
+  ///
+  /// In it, this message translates to:
+  /// **'Sesso'**
+  String get childSex;
+
+  /// No description provided for @childSexFemale.
+  ///
+  /// In it, this message translates to:
+  /// **'Femmina'**
+  String get childSexFemale;
+
+  /// No description provided for @childSexMale.
+  ///
+  /// In it, this message translates to:
+  /// **'Maschio'**
+  String get childSexMale;
+
+  /// No description provided for @childSexUnset.
+  ///
+  /// In it, this message translates to:
+  /// **'Non indicato'**
+  String get childSexUnset;
+
+  /// No description provided for @childSexHelp.
+  ///
+  /// In it, this message translates to:
+  /// **'Serve per confrontare le misure con le curve OMS, che sono diverse per femmine e maschi. Senza, i grafici mostrano solo i tuoi dati.'**
+  String get childSexHelp;
+
+  /// No description provided for @childGestation.
+  ///
+  /// In it, this message translates to:
+  /// **'Età gestazionale alla nascita'**
+  String get childGestation;
+
+  /// No description provided for @childGestationHelp.
+  ///
+  /// In it, this message translates to:
+  /// **'Facoltativa. Se è nato prima delle 37 settimane, LEO mostra anche l\'età corretta.'**
+  String get childGestationHelp;
+
+  /// No description provided for @childGestationWeeks.
+  ///
+  /// In it, this message translates to:
+  /// **'Settimane'**
+  String get childGestationWeeks;
+
+  /// No description provided for @childGestationDays.
+  ///
+  /// In it, this message translates to:
+  /// **'Giorni'**
+  String get childGestationDays;
+
+  /// No description provided for @childGestationUnknown.
+  ///
+  /// In it, this message translates to:
+  /// **'Non so'**
+  String get childGestationUnknown;
+
+  /// No description provided for @childNote.
+  ///
+  /// In it, this message translates to:
+  /// **'Note'**
+  String get childNote;
+
+  /// No description provided for @save.
+  ///
+  /// In it, this message translates to:
+  /// **'Salva'**
+  String get save;
+
+  /// No description provided for @cancel.
+  ///
+  /// In it, this message translates to:
+  /// **'Annulla'**
+  String get cancel;
+
+  /// No description provided for @undo.
+  ///
+  /// In it, this message translates to:
+  /// **'Annulla'**
+  String get undo;
+
+  /// No description provided for @delete.
+  ///
+  /// In it, this message translates to:
+  /// **'Elimina'**
+  String get delete;
+
+  /// No description provided for @edit.
+  ///
+  /// In it, this message translates to:
+  /// **'Modifica'**
+  String get edit;
+
+  /// No description provided for @childDeleteTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Eliminare il profilo di {name}?'**
+  String childDeleteTitle(String name);
+
+  /// No description provided for @childDeleteBody.
+  ///
+  /// In it, this message translates to:
+  /// **'Verranno nascosti anche il diario e le misure. Potrai annullare subito; dopo 7 giorni l\'eliminazione diventa definitiva.'**
+  String get childDeleteBody;
+
+  /// No description provided for @childDeleted.
+  ///
+  /// In it, this message translates to:
+  /// **'Profilo di {name} eliminato'**
+  String childDeleted(String name);
+
+  /// No description provided for @childSelected.
+  ///
+  /// In it, this message translates to:
+  /// **'Selezionato'**
+  String get childSelected;
+
+  /// No description provided for @ageMonths.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{1 mese} other{{count} mesi}}'**
+  String ageMonths(int count);
+
+  /// No description provided for @ageDays.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{1 giorno} other{{count} giorni}}'**
+  String ageDays(int count);
+
+  /// No description provided for @ageJoin.
+  ///
+  /// In it, this message translates to:
+  /// **'{months} e {days}'**
+  String ageJoin(String months, String days);
+
+  /// No description provided for @ageNewborn.
+  ///
+  /// In it, this message translates to:
+  /// **'Nato oggi'**
+  String get ageNewborn;
+
+  /// No description provided for @ageCorrected.
+  ///
+  /// In it, this message translates to:
+  /// **'Età corretta: {age}'**
+  String ageCorrected(String age);
+
+  /// No description provided for @ageBeforeTerm.
+  ///
+  /// In it, this message translates to:
+  /// **'Termine previsto: {date}'**
+  String ageBeforeTerm(String date);
+
+  /// No description provided for @gestationShort.
+  ///
+  /// In it, this message translates to:
+  /// **'Nato a {weeks}+{days} settimane'**
+  String gestationShort(int weeks, int days);
 }
 
 class _AppLocalizationsDelegate
