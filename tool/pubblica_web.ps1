@@ -7,7 +7,8 @@ Set-Location $root
 
 flutter test
 if ($LASTEXITCODE -ne 0) { throw 'Test falliti: pubblicazione annullata.' }
-flutter build web --release --base-href /leo-app/
+# --no-tree-shake-icons: Smart App Control blocca font-subset.exe su questo PC.
+flutter build web --release --base-href /leo-app/ --no-tree-shake-icons
 if ($LASTEXITCODE -ne 0) { throw 'Compilazione fallita.' }
 
 $remote = git remote get-url origin
