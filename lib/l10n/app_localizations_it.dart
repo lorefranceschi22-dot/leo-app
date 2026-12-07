@@ -802,4 +802,140 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get profileTools => 'Dati';
+
+  @override
+  String get childRegion => 'Regione di residenza';
+
+  @override
+  String get childRegionUnset => 'Non indicata';
+
+  @override
+  String get childRegionHelp =>
+      'Facoltativa. Serve per mostrarti subito il calendario vaccinale della tua regione; senza, LEO usa quello nazionale.';
+
+  @override
+  String get navVaccini => 'Vaccini';
+
+  @override
+  String get vacciniTitle => 'Vaccini';
+
+  @override
+  String vacciniUpdated(String title, String updated) {
+    return '$title · aggiornato $updated';
+  }
+
+  @override
+  String vacciniNotVerified(String region) {
+    return 'Per $region non abbiamo ancora verificato il calendario regionale: mostriamo quello nazionale. Possono esserci differenze locali.';
+  }
+
+  @override
+  String get vacciniNoRegion =>
+      'Indica la regione nel profilo per vedere il calendario della tua regione.';
+
+  @override
+  String get vacciniSetRegion => 'Indica la regione';
+
+  @override
+  String vacciniPreterm(int weeks) {
+    return 'Nascita a $weeks settimane di gestazione: il calendario include le eventuali dosi in più previste per i nati pretermine. Le date contano dalla nascita (età anagrafica).';
+  }
+
+  @override
+  String get vacciniDisclaimer =>
+      'Le date indicate sono le prime possibili secondo il calendario ufficiale: la data esatta te la comunica il centro vaccinale. LEO non sostituisce le indicazioni del pediatra.';
+
+  @override
+  String get vacciniSources => 'Fonti';
+
+  @override
+  String vacciniGroupMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mesi',
+      one: '1 mese',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String vacciniGroupWeeks(int count) {
+    return '$count settimane';
+  }
+
+  @override
+  String get vacciniGroupRsv => 'Anticorpo anti-RSV';
+
+  @override
+  String get vacciniGroupFlu => 'Influenza';
+
+  @override
+  String vacciniFrom(String date) {
+    return 'dal $date';
+  }
+
+  @override
+  String get vacciniAllDone => 'Fatto';
+
+  @override
+  String doseOrdinal(int n) {
+    return '$nª dose';
+  }
+
+  @override
+  String doseDoneOn(String date) {
+    return 'Fatta il $date';
+  }
+
+  @override
+  String doseUpcoming(String date) {
+    return 'Prevista dal $date';
+  }
+
+  @override
+  String doseDue(String date) {
+    return 'Da fare: dal $date';
+  }
+
+  @override
+  String get doseCheck =>
+      'Non risulta segnata: verifica con il centro vaccinale';
+
+  @override
+  String get doseOptional => 'Solo con alcuni vaccini';
+
+  @override
+  String get doseMark => 'Segna come fatta';
+
+  @override
+  String get doseGivenOn => 'Data della vaccinazione';
+
+  @override
+  String get doseUnmark => 'Annulla registrazione';
+
+  @override
+  String doseMarked(String name) {
+    return '$name segnata come fatta';
+  }
+
+  @override
+  String get doseUnmarked => 'Registrazione annullata';
+
+  @override
+  String doseProtects(String what) {
+    return 'Protegge da: $what';
+  }
+
+  @override
+  String get homeNextVaccines => 'Prossime vaccinazioni';
+
+  @override
+  String homeVaccinesCheck(String names) {
+    return 'Da verificare: $names';
+  }
+
+  @override
+  String get homeVaccinesAllDone =>
+      'Tutte le vaccinazioni previste finora risultano fatte.';
 }

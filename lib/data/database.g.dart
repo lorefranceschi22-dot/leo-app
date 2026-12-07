@@ -118,6 +118,15 @@ class $ChildrenTable extends Children with TableInfo<$ChildrenTable, Child> {
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _regionMeta = const VerificationMeta('region');
+  @override
+  late final GeneratedColumn<String> region = GeneratedColumn<String>(
+    'region',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -130,6 +139,7 @@ class $ChildrenTable extends Children with TableInfo<$ChildrenTable, Child> {
     gestationWeeks,
     gestationDays,
     note,
+    region,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -210,6 +220,12 @@ class $ChildrenTable extends Children with TableInfo<$ChildrenTable, Child> {
         note.isAcceptableOrUnknown(data['note']!, _noteMeta),
       );
     }
+    if (data.containsKey('region')) {
+      context.handle(
+        _regionMeta,
+        region.isAcceptableOrUnknown(data['region']!, _regionMeta),
+      );
+    }
     return context;
   }
 
@@ -261,6 +277,10 @@ class $ChildrenTable extends Children with TableInfo<$ChildrenTable, Child> {
         DriftSqlType.string,
         data['${effectivePrefix}note'],
       ),
+      region: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}region'],
+      ),
     );
   }
 
@@ -297,6 +317,10 @@ class Child extends DataClass implements Insertable<Child> {
   final int? gestationWeeks;
   final int? gestationDays;
   final String? note;
+
+  /// Regione di residenza (codice, es. 'lombardia'), per il calendario
+  /// vaccinale. Facoltativa: senza si usa il calendario nazionale.
+  final String? region;
   const Child({
     required this.id,
     required this.createdAt,
@@ -308,6 +332,7 @@ class Child extends DataClass implements Insertable<Child> {
     this.gestationWeeks,
     this.gestationDays,
     this.note,
+    this.region,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -332,6 +357,9 @@ class Child extends DataClass implements Insertable<Child> {
     if (!nullToAbsent || note != null) {
       map['note'] = Variable<String>(note);
     }
+    if (!nullToAbsent || region != null) {
+      map['region'] = Variable<String>(region);
+    }
     return map;
   }
 
@@ -353,6 +381,9 @@ class Child extends DataClass implements Insertable<Child> {
           ? const Value.absent()
           : Value(gestationDays),
       note: note == null && nullToAbsent ? const Value.absent() : Value(note),
+      region: region == null && nullToAbsent
+          ? const Value.absent()
+          : Value(region),
     );
   }
 
@@ -374,6 +405,7 @@ class Child extends DataClass implements Insertable<Child> {
       gestationWeeks: serializer.fromJson<int?>(json['gestationWeeks']),
       gestationDays: serializer.fromJson<int?>(json['gestationDays']),
       note: serializer.fromJson<String?>(json['note']),
+      region: serializer.fromJson<String?>(json['region']),
     );
   }
   @override
@@ -392,6 +424,7 @@ class Child extends DataClass implements Insertable<Child> {
       'gestationWeeks': serializer.toJson<int?>(gestationWeeks),
       'gestationDays': serializer.toJson<int?>(gestationDays),
       'note': serializer.toJson<String?>(note),
+      'region': serializer.toJson<String?>(region),
     };
   }
 
@@ -406,6 +439,7 @@ class Child extends DataClass implements Insertable<Child> {
     Value<int?> gestationWeeks = const Value.absent(),
     Value<int?> gestationDays = const Value.absent(),
     Value<String?> note = const Value.absent(),
+    Value<String?> region = const Value.absent(),
   }) => Child(
     id: id ?? this.id,
     createdAt: createdAt ?? this.createdAt,
@@ -421,6 +455,7 @@ class Child extends DataClass implements Insertable<Child> {
         ? gestationDays.value
         : this.gestationDays,
     note: note.present ? note.value : this.note,
+    region: region.present ? region.value : this.region,
   );
   Child copyWithCompanion(ChildrenCompanion data) {
     return Child(
@@ -438,6 +473,7 @@ class Child extends DataClass implements Insertable<Child> {
           ? data.gestationDays.value
           : this.gestationDays,
       note: data.note.present ? data.note.value : this.note,
+      region: data.region.present ? data.region.value : this.region,
     );
   }
 
@@ -453,7 +489,8 @@ class Child extends DataClass implements Insertable<Child> {
           ..write('sex: $sex, ')
           ..write('gestationWeeks: $gestationWeeks, ')
           ..write('gestationDays: $gestationDays, ')
-          ..write('note: $note')
+          ..write('note: $note, ')
+          ..write('region: $region')
           ..write(')'))
         .toString();
   }
@@ -470,6 +507,7 @@ class Child extends DataClass implements Insertable<Child> {
     gestationWeeks,
     gestationDays,
     note,
+    region,
   );
   @override
   bool operator ==(Object other) =>
@@ -484,7 +522,8 @@ class Child extends DataClass implements Insertable<Child> {
           other.sex == this.sex &&
           other.gestationWeeks == this.gestationWeeks &&
           other.gestationDays == this.gestationDays &&
-          other.note == this.note);
+          other.note == this.note &&
+          other.region == this.region);
 }
 
 class ChildrenCompanion extends UpdateCompanion<Child> {
@@ -498,6 +537,7 @@ class ChildrenCompanion extends UpdateCompanion<Child> {
   final Value<int?> gestationWeeks;
   final Value<int?> gestationDays;
   final Value<String?> note;
+  final Value<String?> region;
   final Value<int> rowid;
   const ChildrenCompanion({
     this.id = const Value.absent(),
@@ -510,6 +550,7 @@ class ChildrenCompanion extends UpdateCompanion<Child> {
     this.gestationWeeks = const Value.absent(),
     this.gestationDays = const Value.absent(),
     this.note = const Value.absent(),
+    this.region = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   ChildrenCompanion.insert({
@@ -523,6 +564,7 @@ class ChildrenCompanion extends UpdateCompanion<Child> {
     this.gestationWeeks = const Value.absent(),
     this.gestationDays = const Value.absent(),
     this.note = const Value.absent(),
+    this.region = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        createdAt = Value(createdAt),
@@ -540,6 +582,7 @@ class ChildrenCompanion extends UpdateCompanion<Child> {
     Expression<int>? gestationWeeks,
     Expression<int>? gestationDays,
     Expression<String>? note,
+    Expression<String>? region,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -553,6 +596,7 @@ class ChildrenCompanion extends UpdateCompanion<Child> {
       if (gestationWeeks != null) 'gestation_weeks': gestationWeeks,
       if (gestationDays != null) 'gestation_days': gestationDays,
       if (note != null) 'note': note,
+      if (region != null) 'region': region,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -568,6 +612,7 @@ class ChildrenCompanion extends UpdateCompanion<Child> {
     Value<int?>? gestationWeeks,
     Value<int?>? gestationDays,
     Value<String?>? note,
+    Value<String?>? region,
     Value<int>? rowid,
   }) {
     return ChildrenCompanion(
@@ -581,6 +626,7 @@ class ChildrenCompanion extends UpdateCompanion<Child> {
       gestationWeeks: gestationWeeks ?? this.gestationWeeks,
       gestationDays: gestationDays ?? this.gestationDays,
       note: note ?? this.note,
+      region: region ?? this.region,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -620,6 +666,9 @@ class ChildrenCompanion extends UpdateCompanion<Child> {
     if (note.present) {
       map['note'] = Variable<String>(note.value);
     }
+    if (region.present) {
+      map['region'] = Variable<String>(region.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -639,6 +688,7 @@ class ChildrenCompanion extends UpdateCompanion<Child> {
           ..write('gestationWeeks: $gestationWeeks, ')
           ..write('gestationDays: $gestationDays, ')
           ..write('note: $note, ')
+          ..write('region: $region, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -2103,12 +2153,537 @@ class MeasurementsCompanion extends UpdateCompanion<Measurement> {
   }
 }
 
+class $VaccineDosesTable extends VaccineDoses
+    with TableInfo<$VaccineDosesTable, VaccineDose> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $VaccineDosesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _childIdMeta = const VerificationMeta(
+    'childId',
+  );
+  @override
+  late final GeneratedColumn<String> childId = GeneratedColumn<String>(
+    'child_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES children (id)',
+    ),
+  );
+  static const VerificationMeta _doseKeyMeta = const VerificationMeta(
+    'doseKey',
+  );
+  @override
+  late final GeneratedColumn<String> doseKey = GeneratedColumn<String>(
+    'dose_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _givenOnMeta = const VerificationMeta(
+    'givenOn',
+  );
+  @override
+  late final GeneratedColumn<String> givenOn = GeneratedColumn<String>(
+    'given_on',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 10,
+      maxTextLength: 10,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    childId,
+    doseKey,
+    givenOn,
+    note,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'vaccine_doses';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<VaccineDose> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('child_id')) {
+      context.handle(
+        _childIdMeta,
+        childId.isAcceptableOrUnknown(data['child_id']!, _childIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_childIdMeta);
+    }
+    if (data.containsKey('dose_key')) {
+      context.handle(
+        _doseKeyMeta,
+        doseKey.isAcceptableOrUnknown(data['dose_key']!, _doseKeyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_doseKeyMeta);
+    }
+    if (data.containsKey('given_on')) {
+      context.handle(
+        _givenOnMeta,
+        givenOn.isAcceptableOrUnknown(data['given_on']!, _givenOnMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_givenOnMeta);
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+        _noteMeta,
+        note.isAcceptableOrUnknown(data['note']!, _noteMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  VaccineDose map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return VaccineDose(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      childId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}child_id'],
+      )!,
+      doseKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}dose_key'],
+      )!,
+      givenOn: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}given_on'],
+      )!,
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      ),
+    );
+  }
+
+  @override
+  $VaccineDosesTable createAlias(String alias) {
+    return $VaccineDosesTable(attachedDatabase, alias);
+  }
+}
+
+class VaccineDose extends DataClass implements Insertable<VaccineDose> {
+  final String id;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+
+  /// Valorizzato quando l'utente cancella: la riga resta per l'annulla e
+  /// viene eliminata davvero dopo qualche giorno.
+  final DateTime? deletedAt;
+  final String childId;
+
+  /// Chiave stabile della dose nel calendario, es. 'esavalente-1'.
+  final String doseKey;
+
+  /// Giorno della somministrazione 'AAAA-MM-GG'.
+  final String givenOn;
+  final String? note;
+  const VaccineDose({
+    required this.id,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.childId,
+    required this.doseKey,
+    required this.givenOn,
+    this.note,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    map['child_id'] = Variable<String>(childId);
+    map['dose_key'] = Variable<String>(doseKey);
+    map['given_on'] = Variable<String>(givenOn);
+    if (!nullToAbsent || note != null) {
+      map['note'] = Variable<String>(note);
+    }
+    return map;
+  }
+
+  VaccineDosesCompanion toCompanion(bool nullToAbsent) {
+    return VaccineDosesCompanion(
+      id: Value(id),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      childId: Value(childId),
+      doseKey: Value(doseKey),
+      givenOn: Value(givenOn),
+      note: note == null && nullToAbsent ? const Value.absent() : Value(note),
+    );
+  }
+
+  factory VaccineDose.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return VaccineDose(
+      id: serializer.fromJson<String>(json['id']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      childId: serializer.fromJson<String>(json['childId']),
+      doseKey: serializer.fromJson<String>(json['doseKey']),
+      givenOn: serializer.fromJson<String>(json['givenOn']),
+      note: serializer.fromJson<String?>(json['note']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'childId': serializer.toJson<String>(childId),
+      'doseKey': serializer.toJson<String>(doseKey),
+      'givenOn': serializer.toJson<String>(givenOn),
+      'note': serializer.toJson<String?>(note),
+    };
+  }
+
+  VaccineDose copyWith({
+    String? id,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    Value<DateTime?> deletedAt = const Value.absent(),
+    String? childId,
+    String? doseKey,
+    String? givenOn,
+    Value<String?> note = const Value.absent(),
+  }) => VaccineDose(
+    id: id ?? this.id,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    childId: childId ?? this.childId,
+    doseKey: doseKey ?? this.doseKey,
+    givenOn: givenOn ?? this.givenOn,
+    note: note.present ? note.value : this.note,
+  );
+  VaccineDose copyWithCompanion(VaccineDosesCompanion data) {
+    return VaccineDose(
+      id: data.id.present ? data.id.value : this.id,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      childId: data.childId.present ? data.childId.value : this.childId,
+      doseKey: data.doseKey.present ? data.doseKey.value : this.doseKey,
+      givenOn: data.givenOn.present ? data.givenOn.value : this.givenOn,
+      note: data.note.present ? data.note.value : this.note,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('VaccineDose(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('childId: $childId, ')
+          ..write('doseKey: $doseKey, ')
+          ..write('givenOn: $givenOn, ')
+          ..write('note: $note')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    childId,
+    doseKey,
+    givenOn,
+    note,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is VaccineDose &&
+          other.id == this.id &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.childId == this.childId &&
+          other.doseKey == this.doseKey &&
+          other.givenOn == this.givenOn &&
+          other.note == this.note);
+}
+
+class VaccineDosesCompanion extends UpdateCompanion<VaccineDose> {
+  final Value<String> id;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<String> childId;
+  final Value<String> doseKey;
+  final Value<String> givenOn;
+  final Value<String?> note;
+  final Value<int> rowid;
+  const VaccineDosesCompanion({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.childId = const Value.absent(),
+    this.doseKey = const Value.absent(),
+    this.givenOn = const Value.absent(),
+    this.note = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  VaccineDosesCompanion.insert({
+    required String id,
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    this.deletedAt = const Value.absent(),
+    required String childId,
+    required String doseKey,
+    required String givenOn,
+    this.note = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt),
+       childId = Value(childId),
+       doseKey = Value(doseKey),
+       givenOn = Value(givenOn);
+  static Insertable<VaccineDose> custom({
+    Expression<String>? id,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<String>? childId,
+    Expression<String>? doseKey,
+    Expression<String>? givenOn,
+    Expression<String>? note,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (childId != null) 'child_id': childId,
+      if (doseKey != null) 'dose_key': doseKey,
+      if (givenOn != null) 'given_on': givenOn,
+      if (note != null) 'note': note,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  VaccineDosesCompanion copyWith({
+    Value<String>? id,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<DateTime?>? deletedAt,
+    Value<String>? childId,
+    Value<String>? doseKey,
+    Value<String>? givenOn,
+    Value<String?>? note,
+    Value<int>? rowid,
+  }) {
+    return VaccineDosesCompanion(
+      id: id ?? this.id,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      childId: childId ?? this.childId,
+      doseKey: doseKey ?? this.doseKey,
+      givenOn: givenOn ?? this.givenOn,
+      note: note ?? this.note,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (childId.present) {
+      map['child_id'] = Variable<String>(childId.value);
+    }
+    if (doseKey.present) {
+      map['dose_key'] = Variable<String>(doseKey.value);
+    }
+    if (givenOn.present) {
+      map['given_on'] = Variable<String>(givenOn.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('VaccineDosesCompanion(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('childId: $childId, ')
+          ..write('doseKey: $doseKey, ')
+          ..write('givenOn: $givenOn, ')
+          ..write('note: $note, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$LeoDatabase extends GeneratedDatabase {
   _$LeoDatabase(QueryExecutor e) : super(e);
   $LeoDatabaseManager get managers => $LeoDatabaseManager(this);
   late final $ChildrenTable children = $ChildrenTable(this);
   late final $DiaryEventsTable diaryEvents = $DiaryEventsTable(this);
   late final $MeasurementsTable measurements = $MeasurementsTable(this);
+  late final $VaccineDosesTable vaccineDoses = $VaccineDosesTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -2117,6 +2692,7 @@ abstract class _$LeoDatabase extends GeneratedDatabase {
     children,
     diaryEvents,
     measurements,
+    vaccineDoses,
   ];
 }
 
@@ -2131,6 +2707,7 @@ typedef $$ChildrenTableCreateCompanionBuilder = ChildrenCompanion Function({
   Value<int?> gestationWeeks,
   Value<int?> gestationDays,
   Value<String?> note,
+  Value<String?> region,
   Value<int> rowid,
 });
 typedef $$ChildrenTableUpdateCompanionBuilder = ChildrenCompanion Function({
@@ -2144,6 +2721,7 @@ typedef $$ChildrenTableUpdateCompanionBuilder = ChildrenCompanion Function({
   Value<int?> gestationWeeks,
   Value<int?> gestationDays,
   Value<String?> note,
+  Value<String?> region,
   Value<int> rowid,
 });
 
@@ -2182,6 +2760,24 @@ final class $$ChildrenTableReferences
     ).filter((f) => f.childId.id.sqlEquals($_itemColumn<String>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_measurementsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$VaccineDosesTable, List<VaccineDose>>
+  _vaccineDosesRefsTable(_$LeoDatabase db) => MultiTypedResultKey.fromTable(
+    db.vaccineDoses,
+    aliasName: 'children__id__vaccine_doses__child_id',
+  );
+
+  $$VaccineDosesTableProcessedTableManager get vaccineDosesRefs {
+    final manager = $$VaccineDosesTableTableManager(
+      $_db,
+      $_db.vaccineDoses,
+    ).filter((f) => f.childId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_vaccineDosesRefsTable($_db));
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
@@ -2248,6 +2844,11 @@ class $$ChildrenTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
+  ColumnFilters<String> get region => $composableBuilder(
+    column: $table.region,
+    builder: (column) => ColumnFilters(column),
+  );
+
   Expression<bool> diaryEventsRefs(
     Expression<bool> Function($$DiaryEventsTableFilterComposer f) f,
   ) {
@@ -2289,6 +2890,31 @@ class $$ChildrenTableFilterComposer
           }) => $$MeasurementsTableFilterComposer(
             $db: $db,
             $table: $db.measurements,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> vaccineDosesRefs(
+    Expression<bool> Function($$VaccineDosesTableFilterComposer f) f,
+  ) {
+    final $$VaccineDosesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.vaccineDoses,
+      getReferencedColumn: (t) => t.childId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$VaccineDosesTableFilterComposer(
+            $db: $db,
+            $table: $db.vaccineDoses,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -2357,6 +2983,11 @@ class $$ChildrenTableOrderingComposer
     column: $table.note,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get region => $composableBuilder(
+    column: $table.region,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$ChildrenTableAnnotationComposer
@@ -2401,6 +3032,9 @@ class $$ChildrenTableAnnotationComposer
 
   GeneratedColumn<String> get note =>
       $composableBuilder(column: $table.note, builder: (column) => column);
+
+  GeneratedColumn<String> get region =>
+      $composableBuilder(column: $table.region, builder: (column) => column);
 
   Expression<T> diaryEventsRefs<T extends Object>(
     Expression<T> Function($$DiaryEventsTableAnnotationComposer a) f,
@@ -2451,6 +3085,31 @@ class $$ChildrenTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> vaccineDosesRefs<T extends Object>(
+    Expression<T> Function($$VaccineDosesTableAnnotationComposer a) f,
+  ) {
+    final $$VaccineDosesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.vaccineDoses,
+      getReferencedColumn: (t) => t.childId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$VaccineDosesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.vaccineDoses,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$ChildrenTableTableManager
@@ -2466,7 +3125,11 @@ class $$ChildrenTableTableManager
           $$ChildrenTableUpdateCompanionBuilder,
           (Child, $$ChildrenTableReferences),
           Child,
-          PrefetchHooks Function({bool diaryEventsRefs, bool measurementsRefs})
+          PrefetchHooks Function({
+            bool diaryEventsRefs,
+            bool measurementsRefs,
+            bool vaccineDosesRefs,
+          })
         > {
   $$ChildrenTableTableManager(_$LeoDatabase db, $ChildrenTable table)
     : super(
@@ -2491,6 +3154,7 @@ class $$ChildrenTableTableManager
                 Value<int?> gestationWeeks = const Value.absent(),
                 Value<int?> gestationDays = const Value.absent(),
                 Value<String?> note = const Value.absent(),
+                Value<String?> region = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ChildrenCompanion(
                 id: id,
@@ -2503,6 +3167,7 @@ class $$ChildrenTableTableManager
                 gestationWeeks: gestationWeeks,
                 gestationDays: gestationDays,
                 note: note,
+                region: region,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -2517,6 +3182,7 @@ class $$ChildrenTableTableManager
                 Value<int?> gestationWeeks = const Value.absent(),
                 Value<int?> gestationDays = const Value.absent(),
                 Value<String?> note = const Value.absent(),
+                Value<String?> region = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ChildrenCompanion.insert(
                 id: id,
@@ -2529,6 +3195,7 @@ class $$ChildrenTableTableManager
                 gestationWeeks: gestationWeeks,
                 gestationDays: gestationDays,
                 note: note,
+                region: region,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -2540,12 +3207,17 @@ class $$ChildrenTableTableManager
               )
               .toList(),
           prefetchHooksCallback:
-              ({diaryEventsRefs = false, measurementsRefs = false}) {
+              ({
+                diaryEventsRefs = false,
+                measurementsRefs = false,
+                vaccineDosesRefs = false,
+              }) {
                 return PrefetchHooks(
                   db: db,
                   explicitlyWatchedTables: [
                     if (diaryEventsRefs) db.diaryEvents,
                     if (measurementsRefs) db.measurements,
+                    if (vaccineDosesRefs) db.vaccineDoses,
                   ],
                   addJoins: null,
                   getPrefetchedDataCallback: (items) async {
@@ -2590,6 +3262,26 @@ class $$ChildrenTableTableManager
                           referencedColumn: 'child_id',
                           typedResults: items,
                         ),
+                      if (vaccineDosesRefs)
+                        await $_getPrefetchedDataByColumns<
+                          Child,
+                          $ChildrenTable,
+                          VaccineDose,
+                          $VaccineDosesTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ChildrenTableReferences
+                              ._vaccineDosesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ChildrenTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).vaccineDosesRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'child_id',
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -2610,7 +3302,11 @@ typedef $$ChildrenTableProcessedTableManager =
       $$ChildrenTableUpdateCompanionBuilder,
       (Child, $$ChildrenTableReferences),
       Child,
-      PrefetchHooks Function({bool diaryEventsRefs, bool measurementsRefs})
+      PrefetchHooks Function({
+        bool diaryEventsRefs,
+        bool measurementsRefs,
+        bool vaccineDosesRefs,
+      })
     >;
 typedef $$DiaryEventsTableCreateCompanionBuilder =
     DiaryEventsCompanion Function({
@@ -3517,6 +4213,378 @@ typedef $$MeasurementsTableProcessedTableManager =
       Measurement,
       PrefetchHooks Function({bool childId})
     >;
+typedef $$VaccineDosesTableCreateCompanionBuilder =
+    VaccineDosesCompanion Function({
+      required String id,
+      required DateTime createdAt,
+      required DateTime updatedAt,
+      Value<DateTime?> deletedAt,
+      required String childId,
+      required String doseKey,
+      required String givenOn,
+      Value<String?> note,
+      Value<int> rowid,
+    });
+typedef $$VaccineDosesTableUpdateCompanionBuilder =
+    VaccineDosesCompanion Function({
+      Value<String> id,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<DateTime?> deletedAt,
+      Value<String> childId,
+      Value<String> doseKey,
+      Value<String> givenOn,
+      Value<String?> note,
+      Value<int> rowid,
+    });
+
+final class $$VaccineDosesTableReferences
+    extends BaseReferences<_$LeoDatabase, $VaccineDosesTable, VaccineDose> {
+  $$VaccineDosesTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $ChildrenTable _childIdTable(_$LeoDatabase db) =>
+      db.children.createAlias('vaccine_doses__child_id__children__id');
+
+  $$ChildrenTableProcessedTableManager get childId {
+    final $_column = $_itemColumn<String>('child_id')!;
+
+    final manager = $$ChildrenTableTableManager(
+      $_db,
+      $_db.children,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_childIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$VaccineDosesTableFilterComposer
+    extends Composer<_$LeoDatabase, $VaccineDosesTable> {
+  $$VaccineDosesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get doseKey => $composableBuilder(
+    column: $table.doseKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get givenOn => $composableBuilder(
+    column: $table.givenOn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$ChildrenTableFilterComposer get childId {
+    final $$ChildrenTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.childId,
+      referencedTable: $db.children,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ChildrenTableFilterComposer(
+            $db: $db,
+            $table: $db.children,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$VaccineDosesTableOrderingComposer
+    extends Composer<_$LeoDatabase, $VaccineDosesTable> {
+  $$VaccineDosesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get doseKey => $composableBuilder(
+    column: $table.doseKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get givenOn => $composableBuilder(
+    column: $table.givenOn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$ChildrenTableOrderingComposer get childId {
+    final $$ChildrenTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.childId,
+      referencedTable: $db.children,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ChildrenTableOrderingComposer(
+            $db: $db,
+            $table: $db.children,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$VaccineDosesTableAnnotationComposer
+    extends Composer<_$LeoDatabase, $VaccineDosesTable> {
+  $$VaccineDosesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get doseKey =>
+      $composableBuilder(column: $table.doseKey, builder: (column) => column);
+
+  GeneratedColumn<String> get givenOn =>
+      $composableBuilder(column: $table.givenOn, builder: (column) => column);
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
+
+  $$ChildrenTableAnnotationComposer get childId {
+    final $$ChildrenTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.childId,
+      referencedTable: $db.children,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ChildrenTableAnnotationComposer(
+            $db: $db,
+            $table: $db.children,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$VaccineDosesTableTableManager
+    extends
+        RootTableManager<
+          _$LeoDatabase,
+          $VaccineDosesTable,
+          VaccineDose,
+          $$VaccineDosesTableFilterComposer,
+          $$VaccineDosesTableOrderingComposer,
+          $$VaccineDosesTableAnnotationComposer,
+          $$VaccineDosesTableCreateCompanionBuilder,
+          $$VaccineDosesTableUpdateCompanionBuilder,
+          (VaccineDose, $$VaccineDosesTableReferences),
+          VaccineDose,
+          PrefetchHooks Function({bool childId})
+        > {
+  $$VaccineDosesTableTableManager(_$LeoDatabase db, $VaccineDosesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$VaccineDosesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$VaccineDosesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$VaccineDosesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<String> childId = const Value.absent(),
+                Value<String> doseKey = const Value.absent(),
+                Value<String> givenOn = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => VaccineDosesCompanion(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                childId: childId,
+                doseKey: doseKey,
+                givenOn: givenOn,
+                note: note,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required DateTime createdAt,
+                required DateTime updatedAt,
+                Value<DateTime?> deletedAt = const Value.absent(),
+                required String childId,
+                required String doseKey,
+                required String givenOn,
+                Value<String?> note = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => VaccineDosesCompanion.insert(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                childId: childId,
+                doseKey: doseKey,
+                givenOn: givenOn,
+                note: note,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$VaccineDosesTable, VaccineDose>(table),
+                  $$VaccineDosesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({childId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (childId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.childId,
+                        referencedTable: $$VaccineDosesTableReferences
+                            ._childIdTable(db),
+                        referencedColumn: $$VaccineDosesTableReferences
+                            ._childIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$VaccineDosesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$LeoDatabase,
+      $VaccineDosesTable,
+      VaccineDose,
+      $$VaccineDosesTableFilterComposer,
+      $$VaccineDosesTableOrderingComposer,
+      $$VaccineDosesTableAnnotationComposer,
+      $$VaccineDosesTableCreateCompanionBuilder,
+      $$VaccineDosesTableUpdateCompanionBuilder,
+      (VaccineDose, $$VaccineDosesTableReferences),
+      VaccineDose,
+      PrefetchHooks Function({bool childId})
+    >;
 
 class $LeoDatabaseManager {
   final _$LeoDatabase _db;
@@ -3527,4 +4595,6 @@ class $LeoDatabaseManager {
       $$DiaryEventsTableTableManager(_db, _db.diaryEvents);
   $$MeasurementsTableTableManager get measurements =>
       $$MeasurementsTableTableManager(_db, _db.measurements);
+  $$VaccineDosesTableTableManager get vaccineDoses =>
+      $$VaccineDosesTableTableManager(_db, _db.vaccineDoses);
 }

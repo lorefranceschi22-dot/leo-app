@@ -32,6 +32,11 @@ void main() {
       note: 'tutto ok',
     );
     await repo.addMeasurement(childId: id, weightGrams: 6100);
+    await repo.markVaccineDose(
+      childId: id,
+      doseKey: 'esavalente-1',
+      givenOn: '2026-10-18',
+    );
     final deleted = await repo.addEvent(childId: id, type: EventType.note);
     await repo.deleteEvent(deleted);
   });
@@ -53,7 +58,10 @@ void main() {
     final target = LeoDatabase(NativeDatabase.memory());
     addTearDown(target.close);
     final r = await BackupService(target).restore(file, password);
-    expect(r.added, 3); // bambino, pannolino, misura (non la nota cancellata)
+    expect(
+      r.added,
+      4,
+    ); // bambino, pannolino, misura, dose (non la nota cancellata)
 
     final children = await target.select(target.children).get();
     expect(children.single.name, 'Sofia');
@@ -66,6 +74,8 @@ void main() {
     });
     final m = await target.select(target.measurements).getSingle();
     expect(m.weightGrams, 6100);
+    final dose = await target.select(target.vaccineDoses).getSingle();
+    expect((dose.doseKey, dose.givenOn), ('esavalente-1', '2026-10-18'));
   });
 
   test('password sbagliata: errore chiaro, nessun dato toccato', () async {

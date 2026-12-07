@@ -34,6 +34,7 @@ class LeoRepository {
     int? gestationWeeks,
     int? gestationDays,
     String? note,
+    String? region,
   }) async {
     _checkBirthDate(birthDate);
     final id = _uuid.v4();
@@ -49,6 +50,7 @@ class LeoRepository {
             gestationWeeks: Value(gestationWeeks),
             gestationDays: Value(gestationDays),
             note: Value(note),
+            region: Value(region),
             createdAt: now,
             updatedAt: now,
           ),
@@ -295,6 +297,72 @@ class LeoRepository {
         const MeasurementsCompanion(deletedAt: Value(null)),
       );
 
+  // ----------------------------------------------------------------- Vaccini
+
+  /// Dosi segnate come fatte per il bambino.
+  Stream<List<VaccineDose>> watchVaccineDoses(String childId) => (db.select(
+    db.vaccineDoses,
+  )..where((v) => v.childId.equals(childId) & v.deletedAt.isNull())).watch();
+
+  /// Segna (o corregge) una dose come fatta il giorno [givenOn]
+  /// ('AAAA-MM-GG'). Per ogni dose resta una sola registrazione attiva.
+  Future<String> markVaccineDose({
+    required String childId,
+    required String doseKey,
+    required String givenOn,
+    String? note,
+  }) async {
+    _checkBirthDate(givenOn);
+    final now = _now();
+    return db.transaction(() async {
+      final existing =
+          await (db.select(db.vaccineDoses)..where(
+                (v) =>
+                    v.childId.equals(childId) &
+                    v.doseKey.equals(doseKey) &
+                    v.deletedAt.isNull(),
+              ))
+              .getSingleOrNull();
+      if (existing != null) {
+        await db
+            .update(db.vaccineDoses)
+            .replace(
+              existing.copyWith(
+                givenOn: givenOn,
+                note: Value(note),
+                updatedAt: now,
+              ),
+            );
+        return existing.id;
+      }
+      final id = _uuid.v4();
+      await db
+          .into(db.vaccineDoses)
+          .insert(
+            VaccineDosesCompanion.insert(
+              id: id,
+              childId: childId,
+              doseKey: doseKey,
+              givenOn: givenOn,
+              note: Value(note),
+              createdAt: now,
+              updatedAt: now,
+            ),
+          );
+      return id;
+    });
+  }
+
+  Future<void> deleteVaccineDose(String id) =>
+      (db.update(db.vaccineDoses)..where((v) => v.id.equals(id))).write(
+        VaccineDosesCompanion(deletedAt: Value(_now())),
+      );
+
+  Future<void> restoreVaccineDose(String id) =>
+      (db.update(db.vaccineDoses)..where((v) => v.id.equals(id))).write(
+        const VaccineDosesCompanion(deletedAt: Value(null)),
+      );
+
   // ------------------------------------------------------- Report e backup
 
   /// Eventi che toccano l'intervallo di giorni locali [from]-[to] compresi.
@@ -333,6 +401,9 @@ class LeoRepository {
       await (db.delete(
         db.measurements,
       )..where((m) => m.deletedAt.isSmallerThanValue(limit))).go();
+      await (db.delete(
+        db.vaccineDoses,
+      )..where((v) => v.deletedAt.isSmallerThanValue(limit))).go();
 
       // Bambini cancellati: prima tutti i loro dati, poi il profilo.
       final gone = db.selectOnly(db.children)
@@ -344,6 +415,9 @@ class LeoRepository {
       await (db.delete(
         db.measurements,
       )..where((m) => m.childId.isInQuery(gone))).go();
+      await (db.delete(
+        db.vaccineDoses,
+      )..where((v) => v.childId.isInQuery(gone))).go();
       await (db.delete(
         db.children,
       )..where((c) => c.deletedAt.isSmallerThanValue(limit))).go();

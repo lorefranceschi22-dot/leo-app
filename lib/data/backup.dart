@@ -39,6 +39,9 @@ class BackupService {
     final measures = await (db.select(
       db.measurements,
     )..where((m) => m.deletedAt.isNull())).get();
+    final doses = await (db.select(
+      db.vaccineDoses,
+    )..where((v) => v.deletedAt.isNull())).get();
     final keep = children.map((c) => c.id).toSet();
 
     final payload = utf8.encode(
@@ -53,6 +56,10 @@ class BackupService {
         'measurements': [
           for (final m in measures)
             if (keep.contains(m.childId)) m.toJson(),
+        ],
+        'vaccineDoses': [
+          for (final v in doses)
+            if (keep.contains(v.childId)) v.toJson(),
         ],
       }),
     );
@@ -137,8 +144,10 @@ class BackupService {
     if ((p['schema'] as int) > db.schemaVersion) {
       throw const BackupException(BackupError.unsupportedVersion);
     }
+    // Una sezione assente (backup di una versione precedente) è vuota.
     List<Map<String, dynamic>> list(String k) => [
-      for (final x in p[k] as List) (x as Map).cast<String, dynamic>(),
+      for (final x in (p[k] as List?) ?? const [])
+        (x as Map).cast<String, dynamic>(),
     ];
 
     var added = 0, updated = 0;
@@ -194,6 +203,17 @@ class BackupService {
           m.updatedAt,
           (x) => x.updatedAt,
           (t) => t.id.equals(m.id),
+        );
+      }
+      for (final j in list('vaccineDoses')) {
+        final v = VaccineDose.fromJson(j);
+        await upsert(
+          db.vaccineDoses,
+          v,
+          v.id,
+          v.updatedAt,
+          (x) => x.updatedAt,
+          (t) => t.id.equals(v.id),
         );
       }
     });

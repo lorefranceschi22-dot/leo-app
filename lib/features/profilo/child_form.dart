@@ -6,6 +6,7 @@ import '../../data/app_scope.dart';
 import '../../data/database.dart';
 import '../../domain/child_age.dart';
 import '../../l10n/app_localizations.dart';
+import '../../domain/vaccines/regions.dart';
 import '../../theme/leo_colors.dart';
 
 /// Modulo del profilo bambino, usato sia al primo avvio sia da Profilo.
@@ -30,6 +31,7 @@ class _ChildFormState extends State<ChildForm> {
   late final TextEditingController _note;
   DateTime? _birth;
   Sex? _sex;
+  String? _region;
   int? _weeks;
   int? _days;
   bool _saving = false;
@@ -44,6 +46,7 @@ class _ChildFormState extends State<ChildForm> {
     _note = TextEditingController(text: c?.note);
     _birth = c == null ? null : parseYmd(c.birthDate);
     _sex = c?.sex;
+    _region = c?.region;
     _weeks = c?.gestationWeeks;
     _days = c?.gestationDays;
   }
@@ -80,6 +83,7 @@ class _ChildFormState extends State<ChildForm> {
         name: _name.text,
         birthDate: formatYmd(_birth!),
         sex: _sex,
+        region: _region,
         gestationWeeks: _weeks,
         gestationDays: days,
         note: note,
@@ -91,6 +95,7 @@ class _ChildFormState extends State<ChildForm> {
           name: _name.text,
           birthDate: formatYmd(_birth!),
           sex: Value(_sex),
+          region: Value(_region),
           gestationWeeks: Value(_weeks),
           gestationDays: Value(days),
           note: Value(note),
@@ -153,6 +158,20 @@ class _ChildFormState extends State<ChildForm> {
               ),
             ),
           ),
+          const SizedBox(height: 8),
+          DropdownButtonFormField<String?>(
+            initialValue: _region,
+            isExpanded: true,
+            decoration: InputDecoration(labelText: l.childRegion),
+            items: [
+              DropdownMenuItem(value: null, child: Text(l.childRegionUnset)),
+              for (final r in regions)
+                DropdownMenuItem(value: r.code, child: Text(r.name)),
+            ],
+            onChanged: (v) => setState(() => _region = v),
+          ),
+          const SizedBox(height: 6),
+          Text(l.childRegionHelp, style: helpStyle),
           const SizedBox(height: 24),
           Text(l.childSex, style: theme.textTheme.titleMedium),
           const SizedBox(height: 8),

@@ -50,6 +50,8 @@ AgeParts? ageBetween(DateTime from, DateTime on) {
 }
 
 /// Aggiunge mesi restando nell'ultimo giorno valido (31 gen + 1 = 28/29 feb).
+DateTime addMonths(DateTime d, int months) => _addMonths(dateOnly(d), months);
+
 DateTime _addMonths(DateTime d, int months) {
   final total = d.month - 1 + months;
   final year = d.year + total ~/ 12;

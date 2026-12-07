@@ -202,4 +202,59 @@ void main() {
     )..where((r) => r.id.equals(id))).getSingle();
     expect(e.startAt.isAtSameMomentAs(t), isTrue);
   });
+
+  group('vaccini', () {
+    test('segnare una dose due volte la corregge, non la duplica', () async {
+      await repo.markVaccineDose(
+        childId: childId,
+        doseKey: 'esavalente-1',
+        givenOn: '2026-10-18',
+      );
+      await repo.markVaccineDose(
+        childId: childId,
+        doseKey: 'esavalente-1',
+        givenOn: '2026-10-20',
+        note: 'centro vaccinale',
+      );
+      final doses = await repo.watchVaccineDoses(childId).first;
+      expect(doses, hasLength(1));
+      expect(doses.single.givenOn, '2026-10-20');
+      expect(doses.single.note, 'centro vaccinale');
+    });
+
+    test('cancellare e annullare una dose', () async {
+      final id = await repo.markVaccineDose(
+        childId: childId,
+        doseKey: 'menb-1',
+        givenOn: '2026-10-20',
+      );
+      await repo.deleteVaccineDose(id);
+      expect(await repo.watchVaccineDoses(childId).first, isEmpty);
+      await repo.restoreVaccineDose(id);
+      expect(await repo.watchVaccineDoses(childId).first, hasLength(1));
+    });
+
+    test('data non valida rifiutata', () {
+      expect(
+        () => repo.markVaccineDose(
+          childId: childId,
+          doseKey: 'menb-1',
+          givenOn: '20/10/2026',
+        ),
+        throwsArgumentError,
+      );
+    });
+
+    test('la regione si salva nel profilo', () async {
+      final id = await repo.addChild(
+        name: 'Luca',
+        birthDate: '2026-09-01',
+        region: 'lombardia',
+      );
+      final c = (await repo.watchChildren().first).firstWhere(
+        (c) => c.id == id,
+      );
+      expect(c.region, 'lombardia');
+    });
+  });
 }

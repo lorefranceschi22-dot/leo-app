@@ -521,5 +521,132 @@
   "backupErrorFile": "Questo file non è un backup di LEO.",
   "backupErrorVersion": "Questo backup è stato creato da una versione più recente di LEO.",
   "backupLastExport": "Esporta",
-  "profileTools": "Dati"
+  "profileTools": "Dati",
+  "childRegion": "Regione di residenza",
+  "childRegionUnset": "Non indicata",
+  "childRegionHelp": "Facoltativa. Serve per mostrarti subito il calendario vaccinale della tua regione; senza, LEO usa quello nazionale.",
+  "navVaccini": "Vaccini",
+  "vacciniTitle": "Vaccini",
+  "vacciniUpdated": "{title} · aggiornato {updated}",
+  "@vacciniUpdated": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "updated": {
+        "type": "String"
+      }
+    }
+  },
+  "vacciniNotVerified": "Per {region} non abbiamo ancora verificato il calendario regionale: mostriamo quello nazionale. Possono esserci differenze locali.",
+  "@vacciniNotVerified": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "vacciniNoRegion": "Indica la regione nel profilo per vedere il calendario della tua regione.",
+  "vacciniSetRegion": "Indica la regione",
+  "vacciniPreterm": "Nascita a {weeks} settimane di gestazione: il calendario include le eventuali dosi in più previste per i nati pretermine. Le date contano dalla nascita (età anagrafica).",
+  "@vacciniPreterm": {
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      }
+    }
+  },
+  "vacciniDisclaimer": "Le date indicate sono le prime possibili secondo il calendario ufficiale: la data esatta te la comunica il centro vaccinale. LEO non sostituisce le indicazioni del pediatra.",
+  "vacciniSources": "Fonti",
+  "vacciniGroupMonths": "{count, plural, =1{1 mese} other{{count} mesi}}",
+  "@vacciniGroupMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "vacciniGroupWeeks": "{count} settimane",
+  "@vacciniGroupWeeks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "vacciniGroupRsv": "Anticorpo anti-RSV",
+  "vacciniGroupFlu": "Influenza",
+  "vacciniFrom": "dal {date}",
+  "@vacciniFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "vacciniAllDone": "Fatto",
+  "doseOrdinal": "{n}ª dose",
+  "@doseOrdinal": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "doseDoneOn": "Fatta il {date}",
+  "@doseDoneOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "doseUpcoming": "Prevista dal {date}",
+  "@doseUpcoming": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "doseDue": "Da fare: dal {date}",
+  "@doseDue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "doseCheck": "Non risulta segnata: verifica con il centro vaccinale",
+  "doseOptional": "Solo con alcuni vaccini",
+  "doseMark": "Segna come fatta",
+  "doseGivenOn": "Data della vaccinazione",
+  "doseUnmark": "Annulla registrazione",
+  "doseMarked": "{name} segnata come fatta",
+  "@doseMarked": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "doseUnmarked": "Registrazione annullata",
+  "doseProtects": "Protegge da: {what}",
+  "@doseProtects": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "homeNextVaccines": "Prossime vaccinazioni",
+  "homeVaccinesCheck": "Da verificare: {names}",
+  "@homeVaccinesCheck": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "homeVaccinesAllDone": "Tutte le vaccinazioni previste finora risultano fatte."
 }

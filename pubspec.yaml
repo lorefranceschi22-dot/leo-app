@@ -123,3 +123,16 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+
+# Su Windows (test e sviluppo) si usa la SQLite di sistema, firmata da
+# Microsoft: Smart App Control blocca la DLL non firmata scaricata dal
+# pacchetto. Web, Android e iOS usano la copia inclusa come prima.
+hooks:
+  user_defines:
+    sqlite3:
+      source:
+        windows: system
+        default: sqlite3
+      name:
+        windows: winsqlite3
+        default: sqlite3

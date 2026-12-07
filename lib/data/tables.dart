@@ -47,6 +47,10 @@ class Children extends Table with Tracked {
 
   TextColumn get note => text().nullable()();
 
+  /// Regione di residenza (codice, es. 'lombardia'), per il calendario
+  /// vaccinale. Facoltativa: senza si usa il calendario nazionale.
+  TextColumn get region => text().nullable()();
+
   @override
   Set<Column> get primaryKey => {id};
 }
@@ -106,4 +110,21 @@ class Measurements extends Table with Tracked {
     'CHECK (length_mm IS NULL OR length_mm > 0)',
     'CHECK (head_circumference_mm IS NULL OR head_circumference_mm > 0)',
   ];
+}
+
+/// Dose di vaccino che il genitore ha segnato come fatta. Le dosi
+/// "previste" non si salvano: si calcolano dal calendario.
+@DataClassName('VaccineDose')
+class VaccineDoses extends Table with Tracked {
+  TextColumn get childId => text().references(Children, #id)();
+
+  /// Chiave stabile della dose nel calendario, es. 'esavalente-1'.
+  TextColumn get doseKey => text()();
+
+  /// Giorno della somministrazione 'AAAA-MM-GG'.
+  TextColumn get givenOn => text().withLength(min: 10, max: 10)();
+  TextColumn get note => text().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
 }

@@ -1431,6 +1431,204 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Dati'**
   String get profileTools;
+
+  /// No description provided for @childRegion.
+  ///
+  /// In it, this message translates to:
+  /// **'Regione di residenza'**
+  String get childRegion;
+
+  /// No description provided for @childRegionUnset.
+  ///
+  /// In it, this message translates to:
+  /// **'Non indicata'**
+  String get childRegionUnset;
+
+  /// No description provided for @childRegionHelp.
+  ///
+  /// In it, this message translates to:
+  /// **'Facoltativa. Serve per mostrarti subito il calendario vaccinale della tua regione; senza, LEO usa quello nazionale.'**
+  String get childRegionHelp;
+
+  /// No description provided for @navVaccini.
+  ///
+  /// In it, this message translates to:
+  /// **'Vaccini'**
+  String get navVaccini;
+
+  /// No description provided for @vacciniTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Vaccini'**
+  String get vacciniTitle;
+
+  /// No description provided for @vacciniUpdated.
+  ///
+  /// In it, this message translates to:
+  /// **'{title} · aggiornato {updated}'**
+  String vacciniUpdated(String title, String updated);
+
+  /// No description provided for @vacciniNotVerified.
+  ///
+  /// In it, this message translates to:
+  /// **'Per {region} non abbiamo ancora verificato il calendario regionale: mostriamo quello nazionale. Possono esserci differenze locali.'**
+  String vacciniNotVerified(String region);
+
+  /// No description provided for @vacciniNoRegion.
+  ///
+  /// In it, this message translates to:
+  /// **'Indica la regione nel profilo per vedere il calendario della tua regione.'**
+  String get vacciniNoRegion;
+
+  /// No description provided for @vacciniSetRegion.
+  ///
+  /// In it, this message translates to:
+  /// **'Indica la regione'**
+  String get vacciniSetRegion;
+
+  /// No description provided for @vacciniPreterm.
+  ///
+  /// In it, this message translates to:
+  /// **'Nascita a {weeks} settimane di gestazione: il calendario include le eventuali dosi in più previste per i nati pretermine. Le date contano dalla nascita (età anagrafica).'**
+  String vacciniPreterm(int weeks);
+
+  /// No description provided for @vacciniDisclaimer.
+  ///
+  /// In it, this message translates to:
+  /// **'Le date indicate sono le prime possibili secondo il calendario ufficiale: la data esatta te la comunica il centro vaccinale. LEO non sostituisce le indicazioni del pediatra.'**
+  String get vacciniDisclaimer;
+
+  /// No description provided for @vacciniSources.
+  ///
+  /// In it, this message translates to:
+  /// **'Fonti'**
+  String get vacciniSources;
+
+  /// No description provided for @vacciniGroupMonths.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{1 mese} other{{count} mesi}}'**
+  String vacciniGroupMonths(int count);
+
+  /// No description provided for @vacciniGroupWeeks.
+  ///
+  /// In it, this message translates to:
+  /// **'{count} settimane'**
+  String vacciniGroupWeeks(int count);
+
+  /// No description provided for @vacciniGroupRsv.
+  ///
+  /// In it, this message translates to:
+  /// **'Anticorpo anti-RSV'**
+  String get vacciniGroupRsv;
+
+  /// No description provided for @vacciniGroupFlu.
+  ///
+  /// In it, this message translates to:
+  /// **'Influenza'**
+  String get vacciniGroupFlu;
+
+  /// No description provided for @vacciniFrom.
+  ///
+  /// In it, this message translates to:
+  /// **'dal {date}'**
+  String vacciniFrom(String date);
+
+  /// No description provided for @vacciniAllDone.
+  ///
+  /// In it, this message translates to:
+  /// **'Fatto'**
+  String get vacciniAllDone;
+
+  /// No description provided for @doseOrdinal.
+  ///
+  /// In it, this message translates to:
+  /// **'{n}ª dose'**
+  String doseOrdinal(int n);
+
+  /// No description provided for @doseDoneOn.
+  ///
+  /// In it, this message translates to:
+  /// **'Fatta il {date}'**
+  String doseDoneOn(String date);
+
+  /// No description provided for @doseUpcoming.
+  ///
+  /// In it, this message translates to:
+  /// **'Prevista dal {date}'**
+  String doseUpcoming(String date);
+
+  /// No description provided for @doseDue.
+  ///
+  /// In it, this message translates to:
+  /// **'Da fare: dal {date}'**
+  String doseDue(String date);
+
+  /// No description provided for @doseCheck.
+  ///
+  /// In it, this message translates to:
+  /// **'Non risulta segnata: verifica con il centro vaccinale'**
+  String get doseCheck;
+
+  /// No description provided for @doseOptional.
+  ///
+  /// In it, this message translates to:
+  /// **'Solo con alcuni vaccini'**
+  String get doseOptional;
+
+  /// No description provided for @doseMark.
+  ///
+  /// In it, this message translates to:
+  /// **'Segna come fatta'**
+  String get doseMark;
+
+  /// No description provided for @doseGivenOn.
+  ///
+  /// In it, this message translates to:
+  /// **'Data della vaccinazione'**
+  String get doseGivenOn;
+
+  /// No description provided for @doseUnmark.
+  ///
+  /// In it, this message translates to:
+  /// **'Annulla registrazione'**
+  String get doseUnmark;
+
+  /// No description provided for @doseMarked.
+  ///
+  /// In it, this message translates to:
+  /// **'{name} segnata come fatta'**
+  String doseMarked(String name);
+
+  /// No description provided for @doseUnmarked.
+  ///
+  /// In it, this message translates to:
+  /// **'Registrazione annullata'**
+  String get doseUnmarked;
+
+  /// No description provided for @doseProtects.
+  ///
+  /// In it, this message translates to:
+  /// **'Protegge da: {what}'**
+  String doseProtects(String what);
+
+  /// No description provided for @homeNextVaccines.
+  ///
+  /// In it, this message translates to:
+  /// **'Prossime vaccinazioni'**
+  String get homeNextVaccines;
+
+  /// No description provided for @homeVaccinesCheck.
+  ///
+  /// In it, this message translates to:
+  /// **'Da verificare: {names}'**
+  String homeVaccinesCheck(String names);
+
+  /// No description provided for @homeVaccinesAllDone.
+  ///
+  /// In it, this message translates to:
+  /// **'Tutte le vaccinazioni previste finora risultano fatte.'**
+  String get homeVaccinesAllDone;
 }
 
 class _AppLocalizationsDelegate

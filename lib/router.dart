@@ -6,6 +6,7 @@ import 'features/diario/diario_screen.dart';
 import 'features/export/backup_screen.dart';
 import 'features/export/export_screen.dart';
 import 'features/home/home_screen.dart';
+import 'features/vaccini/vaccini_screen.dart';
 import 'features/onboarding/welcome_screen.dart';
 import 'features/profilo/child_form.dart';
 import 'features/profilo/profilo_screen.dart';
@@ -48,6 +49,11 @@ GoRouter buildRouter(AppState state) => GoRouter(
               path: '/crescita',
               builder: (_, _) => const CrescitaScreen(),
             ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(path: '/vaccini', builder: (_, _) => const VacciniScreen()),
           ],
         ),
         StatefulShellBranch(
@@ -115,6 +121,11 @@ class _Shell extends StatelessWidget {
             icon: const Icon(Icons.show_chart_rounded),
             selectedIcon: const Icon(Icons.insights_rounded),
             label: l.navCrescita,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.vaccines_outlined),
+            selectedIcon: const Icon(Icons.vaccines_rounded),
+            label: l.navVaccini,
           ),
           NavigationDestination(
             icon: const Icon(Icons.person_outline_rounded),
