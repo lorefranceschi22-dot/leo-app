@@ -47,7 +47,11 @@ void main() {
     expect(find.text('Registrato: Biberon'), findsOneWidget);
     expect(find.text('1 biberon · 120 ml'), findsOneWidget);
     expect(find.textContaining('Biberon: 120 ml'), findsOneWidget);
-    expect(find.textContaining('meno di 1 min fa'), findsOneWidget);
+    // L'orario proposto è arrotondato al minuto: "meno di 1 min" o "1 min".
+    expect(
+      find.textContaining(RegExp(r'(meno di 1|1) min fa')),
+      findsOneWidget,
+    );
     await app.finish(tester);
   });
 

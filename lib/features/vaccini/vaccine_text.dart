@@ -26,8 +26,9 @@ class VaccineText {
           : l.vacciniGroupWeeks(g.doses.first.rule.days ~/ 7),
   };
 
-  String doseTitle(PlannedDose d) =>
-      '${d.info.name} · ${l.doseOrdinal(d.rule.dose)}';
+  String doseTitle(PlannedDose d) => d.totalDoses == 1
+      ? d.info.name
+      : '${d.info.name} · ${l.doseOrdinal(d.rule.dose)}';
 
   String status(PlannedDose d) => switch (d.status) {
     DoseStatus.done => l.doseDoneOn(date(parseYmd(d.record!.givenOn))),

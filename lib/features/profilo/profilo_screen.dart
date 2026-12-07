@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../data/app_scope.dart';
 import '../../data/database.dart';
 import '../../domain/child_age.dart';
+import '../../domain/vaccines/regions.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/leo_colors.dart';
 import '../../widgets/age_text.dart';
@@ -126,6 +127,8 @@ class _ChildCard extends StatelessWidget {
                     Text(child.name, style: theme.textTheme.titleMedium),
                     Text(labels.current(child, now), style: secondary),
                     if (corrected != null) Text(corrected, style: secondary),
+                    if (regionByCode(child.region) != null)
+                      Text(regionByCode(child.region)!.name, style: secondary),
                     Text(
                       DateFormat(
                         'd MMMM y',

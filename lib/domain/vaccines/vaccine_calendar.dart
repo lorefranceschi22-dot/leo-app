@@ -119,8 +119,12 @@ class PlannedDose {
     required this.earliest,
     required this.status,
     this.record,
+    this.totalDoses = 1,
   });
 
+  /// Dosi di questo vaccino nel calendario del bambino (per non scrivere
+  /// "1ª dose" quando ce n'è una sola).
+  final int totalDoses;
   final DoseRule rule;
   final VaccineInfo info;
   final DateTime earliest;
@@ -200,8 +204,22 @@ class VaccinePlanner {
         ),
       );
     }
-    out.sort((a, b) => a.earliest.compareTo(b.earliest));
-    return out;
+    final counts = <String, int>{};
+    for (final d in out) {
+      counts[d.rule.vaccine] = (counts[d.rule.vaccine] ?? 0) + 1;
+    }
+    final withTotals = [
+      for (final d in out)
+        PlannedDose(
+          rule: d.rule,
+          info: d.info,
+          earliest: d.earliest,
+          status: d.status,
+          record: d.record,
+          totalDoses: counts[d.rule.vaccine]!,
+        ),
+    ]..sort((a, b) => a.earliest.compareTo(b.earliest));
+    return withTotals;
   }
 
   /// Raggruppa le dosi per appuntamento (stessa regola di tempo e data).

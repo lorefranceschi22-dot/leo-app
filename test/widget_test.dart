@@ -71,6 +71,8 @@ void main() {
     expect(find.text('Scegli la data di nascita'), findsOneWidget);
 
     await tester.enterText(find.byType(TextFormField).first, 'Sofia');
+    await tester.ensureVisible(find.byIcon(Icons.calendar_today_rounded));
+    await tester.pumpAndSettle();
     await tester.tap(find.byIcon(Icons.calendar_today_rounded));
     await tester.pumpAndSettle();
     await tester.tap(find.text('OK'));
@@ -126,6 +128,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Nuovo bambino'), findsOneWidget);
     await tester.enterText(find.byType(TextFormField).first, 'Luca');
+    await tester.ensureVisible(find.byIcon(Icons.calendar_today_rounded));
+    await tester.pumpAndSettle();
     await tester.tap(find.byIcon(Icons.calendar_today_rounded));
     await tester.pumpAndSettle();
     await tester.tap(find.text('OK'));

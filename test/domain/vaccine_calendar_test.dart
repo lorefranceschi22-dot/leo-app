@@ -192,4 +192,12 @@ void main() {
     expect(p['menb-3'], d(2027, 9, 18));
     expect(p.containsKey('rsv-1'), isFalse);
   });
+
+  test('dosi totali per vaccino (per non scrivere "1ª dose" se unica)', () {
+    final p = {for (final x in plan(child())) x.rule.key: x};
+    expect(p['rsv-1']!.totalDoses, 1);
+    expect(p['mprv-1']!.totalDoses, 1);
+    expect(p['esavalente-1']!.totalDoses, 3);
+    expect(p['rotavirus-1']!.totalDoses, 3);
+  });
 }

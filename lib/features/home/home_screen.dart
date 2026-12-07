@@ -8,12 +8,14 @@ import '../../data/app_scope.dart';
 import '../../data/database.dart';
 import '../../data/leo_repository.dart';
 import '../../domain/event_details.dart';
+import '../../domain/vaccines/vaccine_calendar.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/leo_colors.dart';
 import '../../widgets/age_text.dart';
 import '../diario/diary_format.dart';
 import '../diario/ongoing_card.dart';
 import '../diario/quick_entry.dart';
+import '../vaccini/vaccine_text.dart';
 
 /// Home (PDF, sezione 5): pannello di controllo, non un secondo diario.
 /// Bambino, riepilogo di oggi, timer in corso, "ultima volta" e
@@ -36,6 +38,7 @@ class _HomeScreenState extends State<HomeScreen> {
   late Stream<DiaryEvent?> _lastBreast;
   late Stream<DiaryEvent?> _lastSleep;
   late Stream<Measurement?> _lastMeasure;
+  late Stream<List<VaccineDose>> _vaccineDoses;
 
   static final _dayTime = DateFormat('d MMM · HH:mm', 'it');
 
@@ -73,6 +76,7 @@ class _HomeScreenState extends State<HomeScreen> {
     _lastBreast = repo.watchLastOfType(childId, EventType.breastfeeding);
     _lastSleep = repo.watchLastOfType(childId, EventType.sleep);
     _lastMeasure = repo.watchLastMeasurement(childId);
+    _vaccineDoses = repo.watchVaccineDoses(childId);
   }
 
   @override
@@ -129,6 +133,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   const SizedBox(height: 12),
                 ],
                 _lastTimes(context, ongoingList),
+                const SizedBox(height: 12),
+                _nextVaccines(context, child),
               ],
             ),
           ),
@@ -209,6 +215,62 @@ class _HomeScreenState extends State<HomeScreen> {
                 rows[i],
               ],
             ],
+          ),
+        );
+      },
+    );
+  }
+
+  /// Prossimo appuntamento vaccinale e dosi da verificare.
+  Widget _nextVaccines(BuildContext context, Child child) {
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final text = VaccineText(l);
+    return StreamBuilder<List<VaccineDose>>(
+      stream: _vaccineDoses,
+      builder: (context, snap) {
+        if (!snap.hasData) return const SizedBox.shrink();
+        final cal = calendarFor(child.region).data;
+        final plan = VaccinePlanner(cal)
+            .plan(child, snap.data!, DateTime.now());
+        final check = plan.where((d) => d.status == DoseStatus.check).toList();
+        final next = VaccinePlanner.groups(plan)
+            .where((g) => !g.allDone)
+            .firstOrNull;
+        final lines = <String>[
+          if (next != null)
+            '${text.groupTitle(next)} · '
+                '${l.vacciniFrom(text.date(next.earliest))}\n'
+                '${next.doses.where((d) => d.status != DoseStatus.done).map((d) => d.info.name).toSet().join(', ')}'
+          else
+            l.homeVaccinesAllDone,
+          if (check.isNotEmpty)
+            l.homeVaccinesCheck(check.map((d) => text.doseTitle(d)).join(', ')),
+        ];
+        return Card(
+          child: ListTile(
+            onTap: () => context.go('/vaccini'),
+            minVerticalPadding: 12,
+            leading: Container(
+              width: 44,
+              height: 44,
+              decoration: BoxDecoration(
+                color: LeoColors.purple.withValues(alpha: 0.18),
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: const Icon(Icons.vaccines_rounded, color: LeoColors.navy),
+            ),
+            title: Text(
+              l.homeNextVaccines,
+              style: theme.textTheme.labelLarge?.copyWith(
+                color: LeoColors.textSecondary,
+              ),
+            ),
+            subtitle: Text(
+              lines.join('\n'),
+              style: theme.textTheme.bodyLarge?.copyWith(color: LeoColors.navy),
+            ),
+            trailing: const Icon(Icons.chevron_right_rounded),
           ),
         );
       },
