@@ -30,6 +30,11 @@ crescita OMS (2006) e vanno interpretati da un professionista.
   questo PC Windows Smart App Control blocca `gen_snapshot.exe`, quindi
   serve la modalità JIT. Per lo stesso motivo su Windows i test usano la
   SQLite di sistema (`winsqlite3`, vedi `hooks` in `pubspec.yaml`).
+- Uso senza rete (web): `web/leo_sw.js` è un service worker di LEO che
+  tiene una copia dei file dell'app ("prima la rete", poi la copia). Quello
+  di Flutter è disattivato in `web/flutter_bootstrap.js` perché deprecato.
+  La pubblicazione usa `--no-web-resources-cdn`: il motore grafico arriva dal
+  nostro sito, non da Google.
 - I calendari vaccinali stanno in `lib/domain/vaccines/calendars.dart`, con
   fonti e data di aggiornamento; i test in
   `test/domain/vaccine_calendar_test.dart` fissano le date attese.

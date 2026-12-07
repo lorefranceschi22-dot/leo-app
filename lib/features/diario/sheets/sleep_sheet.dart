@@ -25,7 +25,7 @@ class SleepSheet extends StatefulWidget {
   State<SleepSheet> createState() => _SleepSheetState();
 }
 
-class _SleepSheetState extends State<SleepSheet> {
+class _SleepSheetState extends State<SleepSheet> with SingleSubmit<SleepSheet> {
   late bool _manual;
   late DateTime _start;
   DateTime? _end;
@@ -139,7 +139,7 @@ class _SleepSheetState extends State<SleepSheet> {
               : SizedBox(
                   height: 72,
                   child: FilledButton.icon(
-                    onPressed: _startNow,
+                    onPressed: () => submitOnce(_startNow),
                     icon: const Icon(Icons.bedtime_rounded),
                     label: Text(l.startNow),
                   ),
@@ -172,8 +172,8 @@ class _SleepSheetState extends State<SleepSheet> {
               ),
             ),
           SheetActions(
-            onSave: _save,
-            onDelete: widget.event == null ? null : _delete,
+            onSave: () => submitOnce(_save),
+            onDelete: widget.event == null ? null : () => submitOnce(_delete),
           ),
         ],
       ],

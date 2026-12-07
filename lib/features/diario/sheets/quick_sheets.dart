@@ -10,7 +10,8 @@ import 'sheet_common.dart';
 
 /// Base comune per i pannelli "istantanei" (biberon, pannolino, altro):
 /// orario, contenuto specifico, nota, Salva/Elimina.
-abstract class _InstantSheetState<T extends StatefulWidget> extends State<T> {
+abstract class _InstantSheetState<T extends StatefulWidget> extends State<T>
+    with SingleSubmit<T> {
   String get childId;
   DateTime get day;
   DiaryEvent? get event;
@@ -110,7 +111,10 @@ abstract class _InstantSheetState<T extends StatefulWidget> extends State<T> {
               style: TextStyle(color: Theme.of(context).colorScheme.error),
             ),
           ),
-        SheetActions(onSave: save, onDelete: event == null ? null : delete),
+        SheetActions(
+          onSave: () => submitOnce(save),
+          onDelete: event == null ? null : () => submitOnce(delete),
+        ),
       ],
     );
   }

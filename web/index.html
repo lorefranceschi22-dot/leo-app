@@ -55,5 +55,26 @@
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
   <script src="flutter_bootstrap.js" async></script>
+  <script>
+    // Copia locale dei file dell'app per aprirla anche senza rete
+    // (vedi leo_sw.js). I dati del bambino non passano dal service worker.
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('leo_sw.js').then(() =>
+          navigator.serviceWorker.ready
+        ).then((reg) => {
+          // Dopo qualche secondo, quando l'app ha caricato tutto, chiede di
+          // salvare anche i file scaricati prima che il service worker fosse
+          // attivo (motore grafico, font, icone).
+          setTimeout(() => {
+            const urls = performance.getEntriesByType('resource')
+              .map((e) => e.name)
+              .concat([location.href]);
+            reg.active && reg.active.postMessage({ type: 'leo-cache', urls });
+          }, 5000);
+        }).catch(() => {});
+      });
+    }
+  </script>
 </body>
 </html>

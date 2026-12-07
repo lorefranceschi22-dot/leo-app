@@ -212,4 +212,32 @@ void main() {
     expect(find.text('Nessun evento registrato oggi.'), findsOneWidget);
     await app.finish(tester);
   });
+
+  Future<int> eventCount(WidgetTester tester) async =>
+      (await tester.runAsync(() => app.db.select(app.db.diaryEvents).get()))!
+          .length;
+
+  // Due tocchi rapidi sullo stesso pulsante non devono creare due eventi.
+  // Qui il database in memoria risponde subito; il caso lento (database
+  // del browser) è coperto in sheet_common_test.dart.
+  for (final (sheet, button) in [
+    ('Pannolino', 'Salva'),
+    ('Allattamento', 'Avvia SX'),
+    ('Sonno', 'Inizia ora'),
+  ]) {
+    testWidgets('$sheet: doppio tocco su "$button" registra un solo evento', (
+      tester,
+    ) async {
+      await openDiario(tester);
+      await tester.tap(quick(sheet));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text(button));
+      await tester.tap(find.text(button));
+      await tester.tap(find.text(button));
+      await app.settle(tester, animating: true);
+
+      expect(await eventCount(tester), 1);
+      await app.finish(tester);
+    });
+  }
 }

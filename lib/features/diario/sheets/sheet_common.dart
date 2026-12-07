@@ -18,6 +18,27 @@ class SheetResult {
   final bool measurement;
 }
 
+/// Evita i salvataggi doppi: mentre un'azione è in corso, gli altri tocchi
+/// vengono ignorati. Il database del browser risponde da un worker, quindi
+/// due tocchi rapidi arriverebbero entrambi prima della chiusura del pannello.
+mixin SingleSubmit<T extends StatefulWidget> on State<T> {
+  bool _submitting = false;
+
+  Future<void> submitOnce(Future<void> Function() action) async {
+    if (_submitting) return;
+    _submitting = true;
+    try {
+      await action();
+    } finally {
+      // Se il pannello si sta chiudendo resta bloccato: i tocchi durante
+      // l'animazione di chiusura non devono ripetere il salvataggio.
+      if (mounted && (ModalRoute.of(context)?.isCurrent ?? true)) {
+        _submitting = false;
+      }
+    }
+  }
+}
+
 /// Apre un pannello dal basso, alto quanto serve e sopra la tastiera.
 Future<SheetResult?> showEntrySheet(
   BuildContext context, {

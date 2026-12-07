@@ -25,7 +25,8 @@ class MeasurementSheet extends StatefulWidget {
   State<MeasurementSheet> createState() => _MeasurementSheetState();
 }
 
-class _MeasurementSheetState extends State<MeasurementSheet> {
+class _MeasurementSheetState extends State<MeasurementSheet>
+    with SingleSubmit<MeasurementSheet> {
   late DateTime _time;
   late final TextEditingController _weight;
   late final TextEditingController _length;
@@ -197,8 +198,10 @@ class _MeasurementSheetState extends State<MeasurementSheet> {
             ),
           ),
         SheetActions(
-          onSave: _save,
-          onDelete: widget.measurement == null ? null : _delete,
+          onSave: () => submitOnce(_save),
+          onDelete: widget.measurement == null
+              ? null
+              : () => submitOnce(_delete),
         ),
       ],
     );

@@ -35,7 +35,8 @@ class FeedingSheet extends StatefulWidget {
   State<FeedingSheet> createState() => _FeedingSheetState();
 }
 
-class _FeedingSheetState extends State<FeedingSheet> {
+class _FeedingSheetState extends State<FeedingSheet>
+    with SingleSubmit<FeedingSheet> {
   late bool _manual;
   late DateTime _start;
   late final TextEditingController _left;
@@ -193,7 +194,7 @@ class _FeedingSheetState extends State<FeedingSheet> {
                       height: 72,
                       // Nessun lato "consigliato": LEO mostra solo l'ultimo.
                       child: FilledButton(
-                        onPressed: () => _startTimer(side),
+                        onPressed: () => submitOnce(() => _startTimer(side)),
                         child: Text(
                           side == Side.left ? l.startLeft : l.startRight,
                         ),
@@ -243,8 +244,8 @@ class _FeedingSheetState extends State<FeedingSheet> {
               ),
             ),
           SheetActions(
-            onSave: _saveManual,
-            onDelete: widget.event == null ? null : _delete,
+            onSave: () => submitOnce(_saveManual),
+            onDelete: widget.event == null ? null : () => submitOnce(_delete),
           ),
         ],
       ],
