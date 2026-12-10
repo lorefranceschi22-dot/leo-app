@@ -1,0 +1,10 @@
+Pagina di prova voce di LEO: componenti di terze parti
+
+- transformers.js 4.3.2 (Hugging Face), licenza Apache-2.0: vendor/transformers.min.js
+- ONNX Runtime Web (Microsoft), licenza MIT: vendor/ort-wasm-simd-threaded.asyncify.*
+- vosk-browser 0.0.8 (Alpha Cephei / ccoreilly), licenza Apache-2.0: vendor/vosk.js
+- Whisper tiny (OpenAI), licenza MIT, versione ONNX di onnx-community: models/whisper-tiny/
+- vosk-model-small-it-0.22 (Alpha Cephei), licenza Apache-2.0: models/vosk/
+
+Le cartelle vendor/ e models/ non sono nel repository (troppo grandi):
+vengono copiate solo nel sito pubblicato.
