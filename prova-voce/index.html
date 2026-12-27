@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>LEO · Prova voce</title>
+  <style>
+    :root { font-family: -apple-system, system-ui, sans-serif; color: #1f2937; background: #f5f8fb; }
+    body { margin: 0 auto; max-width: 560px; padding: 16px; }
+    h1 { font-size: 1.3rem; margin: 0 0 4px; }
+    .note { font-size: .85rem; color: #5b6b82; margin: 0 0 12px; }
+    .card { background: #fff; border-radius: 14px; padding: 12px 14px; margin: 10px 0; box-shadow: 0 1px 3px #0001; }
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    button { font: inherit; border: 0; border-radius: 10px; padding: 10px 14px; background: #e2e8f0; color: #0b1f3a; }
+    button.primary { background: #0b1f3a; color: #fff; }
+    button:disabled { opacity: .45; }
+    #mic { width: 100%; padding: 22px; font-size: 1.2rem; border-radius: 16px; margin-top: 8px; }
+    #mic.listening { background: #c2410c; color: #fff; }
+    .engine { border: 2px solid transparent; }
+    .engine.selected { border-color: #0b1f3a; }
+    .status { font-size: .85rem; color: #5b6b82; }
+    #phrase { font-size: 1.05rem; font-weight: 600; margin: 6px 0; }
+    #partial { color: #5b6b82; min-height: 1.2em; font-style: italic; }
+    #final { font-size: 1.1rem; min-height: 1.4em; }
+    table { width: 100%; border-collapse: collapse; font-size: .8rem; }
+    td, th { border-bottom: 1px solid #e2e8f0; padding: 4px; text-align: left; vertical-align: top; }
+    #error { display: none; background: #fee2e2; color: #991b1b; padding: 10px; border-radius: 10px; white-space: pre-wrap; font-size: .8rem; }
+    progress { width: 100%; }
+  </style>
+</head>
+<body>
+  <h1>LEO · Prova voce</h1>
+  <p class="note">Pagina di prova, separata dall'app. L'audio resta in memoria su questo telefono:
+    non viene salvato né inviato. Niente viene scritto nel diario.</p>
+
+  <div class="card">
+    <div class="row status">
+      <span>Rete: <b id="net">?</b></span> ·
+      <span>Richieste esterne bloccate: <b id="blocked">0</b></span> ·
+      <span>Pagina protetta: <b id="sw">no</b></span>
+    </div>
+  </div>
+
+  <div id="error"></div>
+
+  <div class="card engine" data-engine="whisper">
+    <div class="row" style="justify-content: space-between">
+      <b>Whisper tiny</b><span class="status">circa 41 MB · testo a fine frase</span>
+    </div>
+    <div class="status" data-role="state">Non scaricato</div>
+    <progress data-role="progress" value="0" max="1" hidden></progress>
+    <div class="row"><button data-role="prepare">Scarica e prepara</button>
+      <button data-role="select">Usa questo</button></div>
+  </div>
+
+  <div class="card engine" data-engine="vosk">
+    <div class="row" style="justify-content: space-between">
+      <b>Vosk italiano</b><span class="status">circa 48 MB · testo mentre parli</span>
+    </div>
+    <div class="status" data-role="state">Non scaricato</div>
+    <progress data-role="progress" value="0" max="1" hidden></progress>
+    <div class="row"><button data-role="prepare">Scarica e prepara</button>
+      <button data-role="select">Usa questo</button></div>
+  </div>
+
+  <div class="card">
+    <div class="row" style="justify-content: space-between">
+      <span class="status">Frase <b id="phraseNum">1</b> di <span id="phraseTot"></span></span>
+      <span class="row"><button id="prev">‹</button><button id="next">›</button></span>
+    </div>
+    <div id="phrase"></div>
+    <button id="mic" class="primary" disabled>Prepara un motore</button>
+    <div id="partial"></div>
+    <div id="final"></div>
+    <div class="status" id="timing"></div>
+  </div>
+
+  <div class="card">
+    <div class="row" style="justify-content: space-between">
+      <b>Risultati</b>
+      <span class="row"><button id="copy">Copia risultati</button></span>
+    </div>
+    <table><thead><tr><th>#</th><th>Motore</th><th>Testo</th><th>ms</th></tr></thead>
+      <tbody id="results"></tbody></table>
+  </div>
+
+  <div class="card">
+    <button id="reset">Cancella dati di prova</button>
+    <p class="status">Cancella modelli e risultati di questa pagina (non tocca i dati di LEO).</p>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
